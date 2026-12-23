@@ -1,0 +1,87 @@
+name: refusal-guard-deploy
+
+# Publishes Takeed Refusal Guard to WordPress.org (SVN trunk + tags/<version> + assets).
+#   Actions -> refusal-guard-deploy -> "Run workflow" (branch: main). Tick "dry_run" to test everything except the
+#   SVN commit and the GitHub release. After a successful deploy it creates the GitHub release refusal-guard-v<version>.
+# Never starts by itself. Re-running a published version is safe: the deploy action stops at "already published".
+# Secrets: SVN_USERNAME (anishamdi, case sensitive) and SVN_PASSWORD (the SVN password from the WordPress.org
+# profile page "Account & Security").
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: do everything except the SVN commit and the GitHub release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # creates the tag + release after the deploy
+
+concurrency:
+  group: refusal-guard-deploy
+  cancel-in-progress: false
+
+env:
+  SLUG: takeed-refusal-guard
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: echo "::error::Run this workflow from the main branch only."; exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: Version
+        id: v
+        run: |
+          version="$(sed -n 's/^ \* Version: *//p' "wp-refusal-guard/${SLUG}/${SLUG}.php" | head -1 | tr -d '\r')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $SLUG $version"
+
+      - name: Release checks (Version = Stable tag; text domain; readme; assets)
+        run: bash wp-refusal-guard/check-release.sh
+
+      - name: Build the package
+        run: |
+          bash wp-refusal-guard/build.sh
+          unzip -l "wp-refusal-guard/dist/${SLUG}.zip"
+          sha256sum "wp-refusal-guard/dist/${SLUG}.zip"
+
+      - name: WordPress Plugin Check (must pass before anything is published)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-refusal-guard/dist/takeed-refusal-guard
+
+      - name: Deploy to WordPress.org
+        # 10up/action-wordpress-plugin-deploy 2.3.0, pinned to its commit (same as wporg-deploy.yml).
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD_DIR: wp-refusal-guard/dist/takeed-refusal-guard
+          ASSETS_DIR: wp-refusal-guard/.wordpress-org
+
+      - name: Create the GitHub release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          tag="refusal-guard-v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists: nothing to create."
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Takeed Refusal Guard for WooCommerce $VERSION" --notes "Published on WordPress.org: https://wordpress.org/plugins/${SLUG}/" "wp-refusal-guard/dist/${SLUG}.zip"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.SLUG }}-${{ steps.v.outputs.version }}-zip
+          path: wp-refusal-guard/dist/takeed-refusal-guard.zip

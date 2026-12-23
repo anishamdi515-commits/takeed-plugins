@@ -1,0 +1,103 @@
+name: e2e
+
+on:
+  pull_request:
+    paths: ['e2e/**', 'core/**', 'sheets/**', 'wp-plugin/**', 'relay/**', '.github/workflows/e2e.yml']
+  workflow_dispatch:
+    inputs:
+      wordpress_real:
+        description: 'Also boot real WordPress + WooCommerce (downloads from wordpress.org)'
+        type: boolean
+        default: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: e2e } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: curl }
+      - run: node selftest.js
+      - run: node run.js --target sheets,core,wordpress --json e2e-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: e2e-results, path: e2e/e2e-results.json }
+
+  relay:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: relay } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      # No dependencies: node --test, plus sheets/test/gasMocks.js for the Worker + Code.gs test.
+      - run: npm test
+
+  wordpress-real:
+    # On every pull request that touches the plugin or the harness (the packing slip scenarios need it), and on demand.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.wordpress_real)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # "latest" = the current stable WordPress; the other entry is the newest 7.2 release candidate (final release 2026-12-08).
+        # 7.2 is final (2026-12-08). When a 7.3 pre-release exists, change 7.2 to it.
+        wp: ['latest', '7.2']
+    env:
+      E2E_WP_VERSION: ${{ matrix.wp }}
+    defaults: { run: { working-directory: e2e } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'pdo_sqlite, curl, zip' } # quoted: in a flow mapping, bare commas start new keys
+      # The full scenario set twice: classic (posts) order storage, then HPOS (custom order tables, sync off).
+      - run: node run.js --target wordpress-real,wordpress-real-hpos --strict --verbose --json e2e-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-wordpress-real-results-${{ matrix.wp }}
+          path: e2e/e2e-results.json
+      # COD packing slip on real WordPress + WooCommerce: print one and many, languages, denied users, nonces, XSS.
+      - name: Packing slip scenarios (classic and HPOS)
+        run: node wp/slip-real.js --json slip-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-packing-slip-results-${{ matrix.wp }}
+          path: e2e/slip-results.json
+          if-no-files-found: warn
+      # Meta Signal (Conversions API) on real WordPress + WooCommerce: classic and block checkout, WhatsApp reply, retries,
+      # consent, admin panel, uninstall. Every call to graph.facebook.com is intercepted inside WordPress and asserted.
+      - name: Meta Signal scenarios (classic and HPOS)
+        run: node wp/meta-real.js --json meta-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-meta-signal-results-${{ matrix.wp }}
+          path: e2e/meta-results.json
+          if-no-files-found: warn
+      # Quick Confirm (wa.me button, signed links, queue, wizard, savings) on real WordPress + WooCommerce: a GET never changes an
+      # order, only the POST of the page button does; same state, notes and hooks as a Cloud API reply; Purchase only when confirmed.
+      - name: Quick Confirm scenarios (classic and HPOS)
+        run: node wp/quick-real.js --json quick-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-quick-confirm-results-${{ matrix.wp }}
+          path: e2e/quick-results.json
+          if-no-files-found: warn
+      # WordPress.org screenshots (docs/launch/screenshots.md) from the real admin, test data only.
+      - name: Install Playwright + Chromium
+        if: matrix.wp == 'latest' && (success() || failure())
+        run: npm i --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Capture screenshots
+        if: matrix.wp == 'latest' && (success() || failure())
+        run: node wp/screenshots.js
+      - uses: actions/upload-artifact@v7
+        if: matrix.wp == 'latest' && always()
+        with: { name: wp-plugin-screenshots, path: e2e/screenshots-out/, if-no-files-found: warn }

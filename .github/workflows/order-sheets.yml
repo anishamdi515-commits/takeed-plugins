@@ -1,0 +1,115 @@
+name: order-sheets
+
+# Takeed Order Sheet Sync for WooCommerce (wp-order-sheets/): unit tests, Apps Script tests, PHPCS (WordPress
+# standard), real WordPress + WooCommerce scenarios (classic and HPOS order storage, classic and block checkout,
+# the Apps Script web app faked on pre_http_request), the release zip and the official Plugin Check (strict: no
+# error and no warning). Download the zip from the run's artifacts: "takeed-order-sheet-sync-zip".
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'wp-order-sheets/**'
+      - 'e2e/wp/provision.js'
+      - '.github/workflows/order-sheets.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wp-order-sheets/**'
+      - 'e2e/wp/provision.js'
+      - '.github/workflows/order-sheets.yml'
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3', '8.4']
+    defaults: { run: { working-directory: wp-order-sheets } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, mbstring
+          tools: phpunit:9.6
+      - run: phpunit
+
+  apps-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      # PHP signs a body with the plugin's own signer; the script must accept it (cross-language check).
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3' }
+      - run: node --test wp-order-sheets/tests-js/*.test.js
+
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: composer }
+      - name: WordPress Coding Standards (dev tool only, never shipped)
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet "wp-coding-standards/wpcs:^3" "phpcompatibility/phpcompatibility-wp:*"
+      - name: PHPCS
+        working-directory: wp-order-sheets
+        run: "$(composer global config bin-dir --absolute --quiet)/phpcs --standard=phpcs.xml.dist"
+
+  wordpress-real:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # "latest" = the current stable WordPress; the other entry is the newest 7.2 release candidate (final release 2026-12-08).
+        # 7.2 is final (2026-12-08). When a 7.3 pre-release exists, change 7.2 to it.
+        wp: ['latest', '7.2']
+    env:
+      E2E_WP_VERSION: ${{ matrix.wp }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'pdo_sqlite, curl, zip, mbstring' }
+      - run: node wp-order-sheets/e2e/run.js --json e2e-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: order-sheets-e2e-results-${{ matrix.wp }}
+          path: e2e-results.json
+          if-no-files-found: warn
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Release checks
+        run: bash wp-order-sheets/check-release.sh
+
+      - name: .pot is up to date
+        run: |
+          php wp-order-sheets/make-pot.php
+          git diff --exit-code -- wp-order-sheets/takeed-order-sheet-sync/languages
+
+      - name: Build release zip
+        run: |
+          bash wp-order-sheets/build.sh
+          unzip -l wp-order-sheets/dist/takeed-order-sheet-sync.zip
+          sha256sum wp-order-sheets/dist/takeed-order-sheet-sync.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: takeed-order-sheet-sync-zip
+          path: wp-order-sheets/dist/takeed-order-sheet-sync.zip
+
+      - name: WordPress Plugin Check (strict)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-order-sheets/dist/takeed-order-sheet-sync
+          strict: true

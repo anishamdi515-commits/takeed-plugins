@@ -1,0 +1,7 @@
+.cache/
+.wp/
+.run/
+.selftest/
+e2e-results.json
+node_modules/
+screenshots-out/

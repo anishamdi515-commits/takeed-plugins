@@ -1,0 +1,15 @@
+# What must NOT go to WordPress.org (applied by wp-plugin/build.sh to wp-plugin/takeed-cod-order-confirmation/, rsync --exclude-from syntax).
+# WordPress.org serves translations as language packs: only the .pot ships.
+*.po
+*.mo
+# Never ship development or hidden files.
+.git*
+.distignore
+.DS_Store
+.phpunit.result.cache
+node_modules/
+tests/
+phpunit.xml
+composer.lock
+*.zip
+*.log

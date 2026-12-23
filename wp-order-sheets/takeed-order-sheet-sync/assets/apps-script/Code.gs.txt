@@ -1,0 +1,208 @@
+var TAKEOS_SECRET = 'PASTE-YOUR-SECRET-HERE';
+
+/**
+ * Takeed Order Sheet Sync for WooCommerce - receiver for your own Google Sheet.
+ *
+ * Setup (also shown in WooCommerce > Order Sheet Sync):
+ *   1. In your Google Sheet: Extensions > Apps Script. Replace everything with this file. The first line must hold
+ *      the secret shown by the plugin.
+ *   2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Deploy and allow access.
+ *   3. Copy the Web app URL (it ends with /exec) into the plugin settings.
+ *
+ * What it does: checks that each request is signed with your secret and is less than 5 minutes old, then writes
+ * one row per order. Column A is the order ID: an order that is already in the sheet is updated in place, never
+ * added twice. The cells are formatted as plain text ("@") before the values are written. In a text cell Google
+ * keeps a value that starts with + - or @ (a phone number such as +21620123456) exactly as it is, but it still
+ * turns a value that starts with = into a formula. So one apostrophe is put in front of a value that starts with =
+ * (or with an apostrophe): Google consumes it, and the cell holds the original text, never a formula. Every other
+ * value is written unchanged. No data leaves your Google account.
+ *
+ * License: GPLv2 or later.
+ */
+
+var TAKEOS_MAX_AGE_SECONDS = 300;
+var TAKEOS_MAX_EVENTS = 500;
+var TAKEOS_MAX_CELLS = 200;
+
+/**
+ * Web app entry point: the plugin posts here.
+ */
+function doPost(e) {
+  var out;
+  try {
+    out = takeosHandle(e && e.postData ? e.postData.contents : '', Date.now());
+  } catch (err) {
+    out = { ok: false, error: 'script_error', detail: String((err && err.message) || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Opening the /exec address in a browser shows whether the script is ready.
+ */
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, app: 'takeed-order-sheet-sync', ready: takeosSecretSet() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function takeosSecretSet() {
+  return typeof TAKEOS_SECRET === 'string' && TAKEOS_SECRET.length >= 32 && TAKEOS_SECRET !== 'PASTE-YOUR-SECRET-HERE';
+}
+
+/**
+ * Checks and applies one request. Returns {ok: true, ids: [...]} or {ok: false, error: code}.
+ */
+function takeosHandle(raw, nowMs) {
+  if (!takeosSecretSet()) return { ok: false, error: 'no_secret' };
+  var body;
+  try {
+    body = JSON.parse(raw);
+  } catch (e) {
+    return { ok: false, error: 'bad_json' };
+  }
+  if (!body || typeof body !== 'object' || !Array.isArray(body.events) || typeof body.sig !== 'string' || typeof body.nonce !== 'string') {
+    return { ok: false, error: 'bad_request' };
+  }
+  var ts = Number(body.ts);
+  if (!isFinite(ts) || Math.floor(ts) !== ts) return { ok: false, error: 'bad_request' };
+  if (Math.abs(nowMs / 1000 - ts) > TAKEOS_MAX_AGE_SECONDS) return { ok: false, error: 'stale' };
+  if (!/^[A-Za-z0-9]{8,64}$/.test(body.nonce)) return { ok: false, error: 'bad_request' };
+
+  var expected = takeosSign(TAKEOS_SECRET, ts, body.nonce, JSON.stringify(body.events));
+  if (!takeosSafeEqual(expected, body.sig.toLowerCase())) return { ok: false, error: 'bad_signature' };
+  if (body.events.length > TAKEOS_MAX_EVENTS) return { ok: false, error: 'too_many_events' };
+
+  // A signed request is accepted once: the nonce is remembered for 10 minutes (longer than the 5-minute window).
+  var cache = CacheService.getScriptCache();
+  var key = 'takeos_n_' + body.nonce;
+  if (cache.get(key)) return { ok: false, error: 'replay' };
+  cache.put(key, '1', 600);
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
+  try {
+    var ids = takeosApply(SpreadsheetApp.getActiveSpreadsheet(), body.events);
+    SpreadsheetApp.flush();
+    return { ok: true, ids: ids };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * HMAC-SHA256 of ts.nonce.eventsJson, hexadecimal.
+ */
+function takeosSign(secret, ts, nonce, eventsJson) {
+  var bytes = Utilities.computeHmacSha256Signature(String(ts) + '.' + nonce + '.' + eventsJson, secret, Utilities.Charset.UTF_8);
+  var hex = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i] & 0xff;
+    hex += (b < 16 ? '0' : '') + b.toString(16);
+  }
+  return hex;
+}
+
+/**
+ * Compares two strings in constant time.
+ */
+function takeosSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+/**
+ * A cell value as a string, protected against formula injection. Verified on Google Sheets: in a cell formatted as
+ * plain text ("@"), a value starting with + - or @ is stored as text, but a value starting with = is stored as a
+ * formula. One leading apostrophe makes it text: Google consumes the apostrophe and keeps the rest as a plain
+ * string. A value that itself starts with an apostrophe gets one more, so that the one Google consumes is ours and
+ * the original text comes back unchanged. Nothing else is touched (phones, minus signs, @mentions, Arabic text).
+ */
+function takeosCell(value) {
+  var s = value === null || value === undefined ? '' : String(value);
+  if (s.length && (s.charAt(0) === '=' || s.charAt(0) === "'")) return "'" + s;
+  return s;
+}
+
+/**
+ * Formats the range as plain text ("@"), then writes the values (already protected by takeosCell). The format
+ * comes first so that + - and @ values stay text; the apostrophe of takeosCell covers the = values.
+ */
+function takeosWrite(sheet, row, rows, values) {
+  var range = sheet.getRange(row, 1, rows, values[0].length);
+  range.setNumberFormat('@');
+  range.setValues(values);
+}
+
+/**
+ * Writes the events. A "ping" event only checks the connection (nothing is written). "headers" events set row 1 of a tab; "upsert" events update the row whose column A is the
+ * order ID, or add it at the end. Returns the IDs written.
+ */
+function takeosApply(ss, events) {
+  var order = [];
+  var bySheet = {};
+  events.forEach(function (ev) {
+    if (!ev || typeof ev !== 'object' || ev.type === 'ping' || !Array.isArray(ev.row)) return; // ping: nothing to write
+    var name = String(ev.sheet || 'Orders').slice(0, 100) || 'Orders';
+    if (!bySheet[name]) {
+      bySheet[name] = { headers: null, upserts: [] };
+      order.push(name);
+    }
+    var row = ev.row.slice(0, TAKEOS_MAX_CELLS).map(takeosCell);
+    if (ev.type === 'headers') {
+      bySheet[name].headers = row;
+    } else if (ev.type === 'upsert' && ev.id !== undefined && String(ev.id) !== '' && String(ev.id).length <= 64) {
+      bySheet[name].upserts.push({ id: String(ev.id), row: row });
+    }
+  });
+
+  var written = [];
+  order.forEach(function (name) {
+    var job = bySheet[name];
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    if (job.headers && job.headers.length) {
+      takeosWrite(sh, 1, 1, [job.headers]);
+      if (sh.getFrozenRows() === 0) sh.setFrozenRows(1);
+    }
+    if (!job.upserts.length) return;
+
+    // Row 1 holds the headers; data starts at row 2.
+    var last = Math.max(sh.getLastRow(), 1);
+    var index = {};
+    if (last >= 2) {
+      var ids = sh.getRange(2, 1, last - 1, 1).getValues();
+      for (var i = 0; i < ids.length; i++) {
+        var id = String(ids[i][0]);
+        if (id !== '' && index[id] === undefined) index[id] = i + 2;
+      }
+    }
+
+    var appends = [];
+    var appendAt = {};
+    job.upserts.forEach(function (u) {
+      if (index[u.id] !== undefined) {
+        takeosWrite(sh, index[u.id], 1, [u.row]);
+      } else if (appendAt[u.id] !== undefined) {
+        appends[appendAt[u.id]] = u.row; // The same order twice in one request: the last one wins.
+      } else {
+        appendAt[u.id] = appends.length;
+        appends.push(u.row);
+      }
+      if (written.indexOf(u.id) === -1) written.push(u.id);
+    });
+
+    if (appends.length) {
+      var width = 1;
+      appends.forEach(function (r) { width = Math.max(width, r.length); });
+      var block = appends.map(function (r) {
+        var copy = r.slice();
+        while (copy.length < width) copy.push('');
+        return copy;
+      });
+      // One write for all new rows: no per-row calls, no row limit.
+      takeosWrite(sh, last + 1, block.length, block);
+    }
+  });
+  return written;
+}

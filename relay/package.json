@@ -1,0 +1,10 @@
+{
+  "name": "cod-confirm-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker between Meta's WhatsApp webhook and the Apps Script web app",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage test/*.test.js"
+  }
+}

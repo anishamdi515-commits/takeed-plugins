@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Takeed icon. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b7a4b"/>
+      <stop offset="1" stop-color="#064a30"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c48f"/>
+      <stop offset="1" stop-color="#d6a865"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <g transform="translate(38 58)">
+    <polygon points="0,34 90,0 180,34 90,68" fill="#f3d6aa"/>
+    <polygon points="0,34 90,68 90,170 0,136" fill="url(#box)"/>
+    <polygon points="180,34 90,68 90,170 180,136" fill="#c2914f"/>
+    <polygon points="45,17 135,51 135,84 122,79 122,57 32,23" fill="#ffffff" opacity="0.55"/>
+  </g>
+  <circle cx="186" cy="186" r="44" fill="#ffffff"/>
+  <circle cx="186" cy="186" r="36" fill="#18a865"/>
+  <path d="M168 187 l12 12 l23 -25" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

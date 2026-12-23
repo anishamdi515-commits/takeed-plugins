@@ -1,0 +1,920 @@
+# Copyright (C) 2026 Anis Hamdi
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Takeed COD Buyer Confirmation for WooCommerce 1.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/takeed-cod-order-confirmation\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: takeed-cod-order-confirmation\n"
+
+#: includes/class-meta-admin.php:78
+msgid "Meta Signal: events are paused because no consent plugin reports the consent of each buyer."
+msgstr ""
+
+#: includes/class-meta-admin.php:79
+msgid "Open Meta Signal"
+msgstr ""
+
+#: includes/class-meta-admin.php:91 includes/class-meta-admin.php:92 includes/class-meta-admin.php:357 includes/class-meta-admin.php:377
+msgid "Meta Signal"
+msgstr ""
+
+#: includes/class-meta-admin.php:115 includes/class-quick-admin.php:165 includes/class-wizard.php:179 includes/class-wizard.php:206
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-meta-admin.php:150 includes/class-meta-admin.php:195
+msgid "Save the dataset ID and the access token first."
+msgstr ""
+
+#: includes/class-meta-admin.php:163
+msgid "Meta did not allow reading the dataset with this token. This is normal for a Conversions API token. Use Send test event with your test code to verify."
+msgstr ""
+
+#: includes/class-meta-admin.php:189
+msgid "Type the test code from Events Manager → Test events (for example TEST12345)."
+msgstr ""
+
+#: includes/class-meta-admin.php:266
+msgid "Queued"
+msgstr ""
+
+#: includes/class-meta-admin.php:267
+msgid "Retry"
+msgstr ""
+
+#: includes/class-meta-admin.php:268
+msgid "Sent"
+msgstr ""
+
+#: includes/class-meta-admin.php:269
+msgid "Failed"
+msgstr ""
+
+#: includes/class-meta-admin.php:270
+msgid "Skipped"
+msgstr ""
+
+#: includes/class-meta-admin.php:271
+msgid "Too old"
+msgstr ""
+
+#: includes/class-meta-admin.php:289
+msgid "Sent: test event"
+msgstr ""
+
+#: includes/class-meta-admin.php:292
+msgid "Sent: order placed"
+msgstr ""
+
+#: includes/class-meta-admin.php:295
+msgid "Sent: order reached the delivered status"
+msgstr ""
+
+#: includes/class-meta-admin.php:296
+msgid "Sent: buyer confirmed on WhatsApp"
+msgstr ""
+
+#: includes/class-meta-admin.php:298
+msgid "Waiting in the queue"
+msgstr ""
+
+#: includes/class-meta-admin.php:300
+msgid "Meta or the network did not answer: trying again later"
+msgstr ""
+
+#: includes/class-meta-admin.php:302
+msgid "Failed: Meta refused it or gave up (see the response)"
+msgstr ""
+
+#: includes/class-meta-admin.php:304
+msgid "Skipped: older than 7 days"
+msgstr ""
+
+#: includes/class-meta-admin.php:307
+msgid "Skipped: consent not given"
+msgstr ""
+
+#: includes/class-meta-admin.php:308
+msgid "Skipped: order was placed before Meta Signal was on"
+msgstr ""
+
+#: includes/class-meta-admin.php:309
+msgid "Skipped: order cancelled, failed or refunded before confirmation"
+msgstr ""
+
+#: includes/class-meta-admin.php:310
+msgid "Skipped: Meta Signal was switched off"
+msgstr ""
+
+#: includes/class-meta-admin.php:311
+msgid "Skipped: the order no longer exists"
+msgstr ""
+
+#: includes/class-meta-admin.php:312
+msgid "Skipped: no phone, e-mail or name Meta can match"
+msgstr ""
+
+#: includes/class-meta-admin.php:313
+msgid "Skipped: the order has no total or currency"
+msgstr ""
+
+#: includes/class-meta-admin.php:315
+msgid "Skipped (see the response)"
+msgstr ""
+
+#: includes/class-meta-admin.php:346 includes/class-quick-admin.php:498 includes/class-settings.php:278 includes/class-wizard.php:218
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-meta-admin.php:358
+msgid "The Meta pixel counts a cash-on-delivery order as a purchase the moment it is placed, so Meta learns from orders that are later refused. Meta Signal sends Meta the real signal instead: a Purchase only when the buyer confirms on WhatsApp (or the order is delivered). It uses your own dataset ID and your own Conversions API token."
+msgstr ""
+
+#: includes/class-meta-admin.php:362
+msgid "Events are paused: no consent plugin reports the consent of each buyer."
+msgstr ""
+
+#: includes/class-meta-admin.php:362
+msgid "Install a cookie consent plugin that supports the WP Consent API. Data of a buyer is then sent only when that buyer accepted the \"marketing\" category."
+msgstr ""
+
+#: includes/class-meta-admin.php:368
+msgid "Another plugin may send a Purchase to Meta as well:"
+msgstr ""
+
+#: includes/class-meta-admin.php:369
+msgid "Meta would then count two purchases for one order, and the early one is the fake one. To avoid it: in that plugin, turn off the Purchase event (browser and Conversions API) for cash-on-delivery orders, or turn off its Conversions API Purchase, and keep the Purchase from Meta Signal. Meta Signal never changes another plugin."
+msgstr ""
+
+#: includes/class-meta-admin.php:381
+msgid "Send events to Meta (off by default)"
+msgstr ""
+
+#: includes/class-meta-admin.php:383
+msgid "Nothing is sent until this is on and both the dataset ID and the token below are saved. Only cash-on-delivery orders are looked at."
+msgstr ""
+
+#: includes/class-meta-admin.php:387
+msgid "Consent"
+msgstr ""
+
+#: includes/class-meta-admin.php:392
+msgid "No consent signal found: nothing is sent."
+msgstr ""
+
+#: includes/class-meta-admin.php:394
+msgid "A consent signal is connected: each buyer's own choice decides."
+msgstr ""
+
+#: includes/class-meta-admin.php:398
+msgid "Meta only receives the data of a buyer who accepted the \"marketing\" category in a consent plugin that supports the WP Consent API (developers: the codcw_meta_consent filter can give the decision for an order). A buyer who refused, or a site with no consent signal, sends nothing. There is no setting that replaces the consent of each buyer."
+msgstr ""
+
+#: includes/class-meta-admin.php:402
+msgid "Pixel / dataset ID"
+msgstr ""
+
+#: includes/class-meta-admin.php:405
+msgid "Your own ID, from Meta Events Manager → Data sources."
+msgstr ""
+
+#: includes/class-meta-admin.php:409
+msgid "Conversions API access token"
+msgstr ""
+
+#: includes/class-meta-admin.php:413 includes/class-settings.php:437
+msgid "(saved)"
+msgstr ""
+
+#: includes/class-meta-admin.php:415
+msgid "Generate it in Events Manager → Settings → Conversions API. Leave empty to keep the saved token. It is never shown again."
+msgstr ""
+
+#: includes/class-meta-admin.php:419
+msgid "Send the Purchase when"
+msgstr ""
+
+#: includes/class-meta-admin.php:422
+msgid "The buyer confirms on WhatsApp (default)"
+msgstr ""
+
+#: includes/class-meta-admin.php:423
+msgid "The order is delivered"
+msgstr ""
+
+#: includes/class-meta-admin.php:425
+msgid "One Purchase per order, never more. If the order is cancelled, failed or refunded first, no Purchase is sent. Meta has no refund event: once a Purchase is sent it stays, so choose \"delivered\" if buyers often refuse after confirming. A delivered order also sends its Purchase when you chose \"confirms\"."
+msgstr ""
+
+#: includes/class-meta-admin.php:429
+msgid "Delivered order status"
+msgstr ""
+
+#: includes/class-meta-admin.php:442
+msgid "Diagnostics"
+msgstr ""
+
+#: includes/class-meta-admin.php:445
+msgid "Token"
+msgstr ""
+
+#: includes/class-meta-admin.php:449
+msgid "Not conclusive"
+msgstr ""
+
+#: includes/class-meta-admin.php:451
+msgid "Token accepted by Meta"
+msgstr ""
+
+#: includes/class-meta-admin.php:451
+msgid "Token not accepted"
+msgstr ""
+
+#: includes/class-meta-admin.php:455
+msgid "Not checked yet. Meta is only called when you click the button."
+msgstr ""
+
+#: includes/class-meta-admin.php:460
+msgid "Check token"
+msgstr ""
+
+#: includes/class-meta-admin.php:465
+msgid "Test event"
+msgstr ""
+
+#: includes/class-meta-admin.php:471
+msgid "Send test event"
+msgstr ""
+
+#: includes/class-meta-admin.php:473
+msgid "Sends one Purchase with made-up hashed data and your own IP address and browser, always with the test code from Events Manager → Test events, so it never counts as a real purchase. The code is saved with the settings."
+msgstr ""
+
+#: includes/class-meta-admin.php:476
+msgid "Test event received"
+msgstr ""
+
+#: includes/class-meta-admin.php:476
+msgid "Test event failed"
+msgstr ""
+
+#: includes/class-meta-admin.php:484
+msgid "Last 200 events"
+msgstr ""
+
+#: includes/class-meta-admin.php:488
+msgid "Time"
+msgstr ""
+
+#: includes/class-meta-admin.php:489 includes/class-quick-admin.php:546
+msgid "Order"
+msgstr ""
+
+#: includes/class-meta-admin.php:490
+msgid "Event"
+msgstr ""
+
+#: includes/class-meta-admin.php:491
+msgid "Stage"
+msgstr ""
+
+#: includes/class-meta-admin.php:492
+msgid "Status"
+msgstr ""
+
+#: includes/class-meta-admin.php:493
+msgid "Why"
+msgstr ""
+
+#: includes/class-meta-admin.php:494
+msgid "Meta response"
+msgstr ""
+
+#: includes/class-meta-admin.php:512
+msgid "Deduplicating with your browser Pixel"
+msgstr ""
+
+#: includes/class-meta-admin.php:513
+msgid "If your Pixel also fires a Lead when an order is placed, give it the same event ID as the server Lead so Meta counts it once: eventID: window.codcwMetaEventId (set on the checkout and thank-you pages), or the filter codcw_meta_lead_event_id. The Purchase never shares an ID with the browser, on purpose."
+msgstr ""
+
+#: includes/class-meta-signal.php:241
+#, php-format
+msgid "Order is %s: a Purchase is never sent for it."
+msgstr ""
+
+#: includes/class-meta-signal.php:332
+msgid "Meta Signal: the Purchase was already sent to Meta. Meta has no refund or cancel event in its Conversions API, so nothing more is sent."
+msgstr ""
+
+#. translators: %s: order status.
+#: includes/class-meta-signal.php:341
+#, php-format
+msgid "Order became %s before the Purchase was sent."
+msgstr ""
+
+#: includes/class-meta-signal.php:403
+msgid "Meta Signal: Purchase sent to Meta."
+msgstr ""
+
+#: includes/class-meta-signal.php:407
+msgid "Meta Signal: Meta refused the Purchase (see WooCommerce → Meta Signal)."
+msgstr ""
+
+#: includes/class-meta-signal.php:412
+msgid "Meta Signal: gave up sending the Purchase to Meta (see WooCommerce → Meta Signal)."
+msgstr ""
+
+#: includes/class-meta-signal.php:416
+msgid "Meta Signal: the Purchase could not be sent within the 7 days Meta allows."
+msgstr ""
+
+#: includes/class-order-flow.php:117
+msgid "WhatsApp confirmation not sent: the billing phone number is not valid."
+msgstr ""
+
+#. translators: %s: error message returned by the WhatsApp API.
+#: includes/class-order-flow.php:131
+#, php-format
+msgid "WhatsApp confirmation could not be sent: %s"
+msgstr ""
+
+#: includes/class-order-flow.php:138
+msgid "WhatsApp confirmation request sent to the buyer."
+msgstr ""
+
+#: includes/class-order-flow.php:184
+msgid "Buyer confirmed the order on WhatsApp."
+msgstr ""
+
+#. translators: %s: delivery slot (morning or evening).
+#: includes/class-order-flow.php:190
+#, php-format
+msgid "Buyer chose delivery slot: %s."
+msgstr ""
+
+#: includes/class-order-flow.php:194
+msgid "Buyer cancelled the order on WhatsApp."
+msgstr ""
+
+#: includes/class-order-flow.php:198
+msgid "Buyer asked to change the delivery address on WhatsApp. Call the buyer before shipping."
+msgstr ""
+
+#. translators: %s: what the buyer wrote, or [voice] / [image] / [sticker] for media.
+#: includes/class-order-flow.php:213
+#, php-format
+msgid "Buyer wrote on WhatsApp: %s"
+msgstr ""
+
+#: includes/class-order-flow.php:283
+msgid "Cancelled by customer via Quick Confirm link."
+msgstr ""
+
+#: includes/class-order-flow.php:283
+msgid "Confirmed by customer via Quick Confirm link."
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/class-order-flow.php:349
+#, php-format
+msgid "Order %s: the buyer wants to change the delivery address"
+msgstr ""
+
+#. translators: 1: order number, 2: buyer phone, 3: link to the order.
+#: includes/class-order-flow.php:352
+#, php-format
+msgid "The buyer of order %1$s replied 3 on WhatsApp (change address).\nCall them: +%2$s\nOrder: %3$s\nThe order is on hold until you update it."
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/class-order-flow.php:400
+#, php-format
+msgid "Order %s: WhatsApp messages from the buyer"
+msgstr ""
+
+#. translators: 1: order number, 2: the buyer's messages, one per line, 3: buyer phone, 4: link to the order.
+#: includes/class-order-flow.php:403
+#, php-format
+msgid "The buyer of order %1$s wrote on WhatsApp:\n%2$s\nBuyer: +%3$s\nOrder: %4$s"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/class-order-flow.php:436
+#, php-format
+msgid "Order %s: the buyer cancelled after confirming"
+msgstr ""
+
+#. translators: 1: order number, 2: buyer phone, 3: link to the order.
+#: includes/class-order-flow.php:439
+#, php-format
+msgid "The buyer of order %1$s had confirmed, then replied 2 on WhatsApp (cancel).\nThe order is now cancelled: do not ship it.\nBuyer: +%2$s\nOrder: %3$s"
+msgstr ""
+
+#: includes/class-order-flow.php:454
+msgid "morning"
+msgstr ""
+
+#: includes/class-order-flow.php:454
+msgid "evening"
+msgstr ""
+
+#: includes/class-plugin.php:72
+msgid "Takeed COD Buyer Confirmation for WooCommerce needs WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-quick-admin.php:72 includes/class-quick-admin.php:505
+msgid "Confirm queue"
+msgstr ""
+
+#: includes/class-quick-admin.php:128
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-quick-admin.php:188
+msgid "WhatsApp message not opened: the billing phone number is not valid."
+msgstr ""
+
+#: includes/class-quick-admin.php:461
+msgid "Savings from confirmations"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-quick-admin.php:470
+#, php-format
+msgid "confirmation rate, %d days"
+msgstr ""
+
+#: includes/class-quick-admin.php:472
+msgid "cancelled before shipping, 30 days"
+msgstr ""
+
+#: includes/class-quick-admin.php:473
+msgid "estimated saved, 30 days"
+msgstr ""
+
+#: includes/class-quick-admin.php:476
+msgid "This is an estimate, not a measurement: orders the buyer cancelled before shipping, times the average cost of a refused parcel you entered in the settings."
+msgstr ""
+
+#: includes/class-quick-admin.php:478
+msgid "Enter the average cost of a refused parcel in the settings to see an estimate of the money saved."
+msgstr ""
+
+#: includes/class-quick-admin.php:479
+msgid "Open the settings"
+msgstr ""
+
+#: includes/class-quick-admin.php:489
+msgid "COD confirmations"
+msgstr ""
+
+#: includes/class-quick-admin.php:507
+msgid "The billing phone number of that order is not valid: no message was opened. It was skipped to the back of the queue."
+msgstr ""
+
+#: includes/class-quick-admin.php:510
+msgid "The billing phone number of that order is not valid: no follow-up was opened."
+msgstr ""
+
+#: includes/class-quick-admin.php:513
+msgid "Auto mode is on (WhatsApp Cloud API): new orders are messaged automatically. This queue only lists orders that were not messaged."
+msgstr ""
+
+#: includes/class-quick-admin.php:517
+msgid "waiting"
+msgstr ""
+
+#: includes/class-quick-admin.php:518
+msgid "messaged today"
+msgstr ""
+
+#: includes/class-quick-admin.php:519
+msgid "no reply yet"
+msgstr ""
+
+#: includes/class-quick-admin.php:520
+msgid "confirmed, 7 days"
+msgstr ""
+
+#: includes/class-quick-admin.php:521
+msgid "cancelled, 7 days"
+msgstr ""
+
+#: includes/class-quick-admin.php:523
+msgid "Nothing waiting. New cash-on-delivery orders show up here."
+msgstr ""
+
+#: includes/class-quick-admin.php:543
+msgid "No reply yet"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: includes/class-quick-admin.php:545
+#, php-format
+msgid "Buyers who have not pressed a link %d hour after your message. Send one follow-up; if there is still no answer after the same delay, mark the order \"no reply\" and decide whether to ship it."
+msgid_plural "Buyers who have not pressed a link %d hours after your message. Send one follow-up; if there is still no answer after the same delay, mark the order \"no reply\" and decide whether to ship it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-quick-admin.php:546
+msgid "Buyer"
+msgstr ""
+
+#: includes/class-quick-admin.php:546
+msgid "Last message"
+msgstr ""
+
+#: includes/class-quick-admin.php:552
+msgid "First message"
+msgstr ""
+
+#: includes/class-quick-admin.php:552
+msgid "Follow-up sent"
+msgstr ""
+
+#. translators: %s: time span such as "1 day".
+#: includes/class-quick-admin.php:554
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-quick-admin.php:556
+msgid "Send follow-up"
+msgstr ""
+
+#: includes/class-quick-admin.php:558
+msgid "Mark \"no reply\""
+msgstr ""
+
+#: includes/class-quick-admin.php:565
+#, php-format
+msgid "%d more after these."
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/class-quick-admin.php:579
+#, php-format
+msgid "Order %s"
+msgstr ""
+
+#: includes/class-quick-admin.php:580
+msgid "invalid phone number"
+msgstr ""
+
+#: includes/class-quick-admin.php:582
+msgid "Open WhatsApp"
+msgstr ""
+
+#: includes/class-quick-admin.php:583
+msgid "Skip / Next"
+msgstr ""
+
+#: includes/class-quick-confirm.php:246
+msgid "WhatsApp message to the buyer opened (Quick Confirm). Waiting for the buyer to press the link."
+msgstr ""
+
+#: includes/class-quick-confirm.php:306
+msgid "WhatsApp follow-up message to the buyer opened (Quick Confirm). The new links work like the first ones."
+msgstr ""
+
+#: includes/class-quick-confirm.php:322
+msgid "No answer from the buyer after the WhatsApp follow-up (Quick Confirm). Marked \"no reply\" from the Confirm queue."
+msgstr ""
+
+#. translators: 1: percent, 2: number of orders asked to confirm.
+#: includes/class-savings.php:140
+#, php-format
+msgid "Confirmation rate, last 7 days: %1$s (of %2$d orders)"
+msgstr ""
+
+#. translators: 1: number of orders, 2: estimated amount with currency.
+#: includes/class-savings.php:143
+#, php-format
+msgid "Cancelled before shipping, last 30 days: %1$d. Estimated saved: %2$s (an estimate, not a measurement)"
+msgstr ""
+
+#: includes/class-scheduler.php:83
+msgid "Every 15 minutes"
+msgstr ""
+
+#: includes/class-scheduler.php:152
+msgid "No WhatsApp reply from the buyer after the reminder."
+msgstr ""
+
+#: includes/class-scheduler.php:187
+msgid "WhatsApp reminder skipped: no reminder template is set."
+msgstr ""
+
+#: includes/class-scheduler.php:196
+msgid "WhatsApp reminder sent to the buyer."
+msgstr ""
+
+#. translators: %s: error message returned by the WhatsApp API.
+#: includes/class-scheduler.php:199
+#, php-format
+msgid "WhatsApp reminder could not be sent: %s"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/class-scheduler.php:248
+#, php-format
+msgid "COD confirmations: %d order in the last 24 hours"
+msgid_plural "COD confirmations: %d orders in the last 24 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: includes/class-scheduler.php:251
+#, php-format
+msgid "Confirmed: %d"
+msgstr ""
+
+#. translators: %d: count.
+#: includes/class-scheduler.php:253
+#, php-format
+msgid "Cancelled: %d"
+msgstr ""
+
+#. translators: %d: count.
+#: includes/class-scheduler.php:255
+#, php-format
+msgid "No reply: %d"
+msgstr ""
+
+#. translators: %d: count.
+#: includes/class-scheduler.php:257
+#, php-format
+msgid "Address change requested: %d"
+msgstr ""
+
+#. translators: 1: morning count, 2: evening count.
+#: includes/class-scheduler.php:259
+#, php-format
+msgid "Delivery slots: morning %1$d, evening %2$d"
+msgstr ""
+
+#: includes/class-scheduler.php:268
+msgid "Messages from buyers in the last 24 hours:"
+msgstr ""
+
+#: includes/class-scheduler.php:295
+#, php-format
+msgid "- Order %1$s (+%2$s): %3$s"
+msgstr ""
+
+#: includes/class-settings.php:152 includes/class-settings.php:153 includes/class-settings.php:289
+msgid "Takeed"
+msgstr ""
+
+#: includes/class-settings.php:283
+msgid "Arabic"
+msgstr ""
+
+#: includes/class-settings.php:284
+msgid "French"
+msgstr ""
+
+#: includes/class-settings.php:285
+msgid "English"
+msgstr ""
+
+#: includes/class-settings.php:291
+msgid "Webhook URL to paste in your Meta app (WhatsApp → Configuration):"
+msgstr ""
+
+#: includes/class-settings.php:296
+msgid "Mode: Auto (WhatsApp Cloud API)."
+msgstr ""
+
+#: includes/class-settings.php:298
+msgid "Mode: Quick Confirm (one WhatsApp click per order, no API). Fill in the API fields below only if you want Auto mode."
+msgstr ""
+
+#: includes/class-settings.php:300
+msgid "Open the Confirm queue"
+msgstr ""
+
+#: includes/class-settings.php:307
+msgid "Access token"
+msgstr ""
+
+#: includes/class-settings.php:307
+msgid "Leave empty to keep the saved token."
+msgstr ""
+
+#: includes/class-settings.php:308
+msgid "Phone number ID"
+msgstr ""
+
+#: includes/class-settings.php:309
+msgid "App secret"
+msgstr ""
+
+#: includes/class-settings.php:309
+msgid "Used to check that webhook calls come from Meta. Leave empty to keep the saved secret."
+msgstr ""
+
+#: includes/class-settings.php:310
+msgid "Verify token"
+msgstr ""
+
+#: includes/class-settings.php:310
+msgid "Any secret word. Type the same word in the Meta app webhook settings."
+msgstr ""
+
+#: includes/class-settings.php:311
+msgid "Confirmation template name"
+msgstr ""
+
+#: includes/class-settings.php:311
+msgid "Approved \"utility\" template. Variables: {{1}} first name, {{2}} order number, {{3}} order total."
+msgstr ""
+
+#: includes/class-settings.php:312
+msgid "Reminder template name"
+msgstr ""
+
+#: includes/class-settings.php:312
+msgid "Approved \"utility\" template. Variables: {{1}} first name, {{2}} order number."
+msgstr ""
+
+#: includes/class-settings.php:313
+msgid "Reminder after (hours)"
+msgstr ""
+
+#: includes/class-settings.php:316
+msgid "Language"
+msgstr ""
+
+#: includes/class-settings.php:323
+msgid "Language of the templates (must match the language approved in WhatsApp Manager) and of the follow-up messages."
+msgstr ""
+
+#: includes/class-settings.php:327
+msgid "Packing slip language"
+msgstr ""
+
+#: includes/class-settings.php:334
+msgid "Language of the printed COD packing slip (button on the order screen, bulk action in the order list). It does not depend on the language of your admin. Arabic slips are right-to-left."
+msgstr ""
+
+#: includes/class-settings.php:338
+msgid "Quick Confirm"
+msgstr ""
+
+#: includes/class-settings.php:341 includes/class-wizard.php:243
+msgid "Message language / dialect"
+msgstr ""
+
+#: includes/class-settings.php:348
+msgid "The message the WhatsApp button prefills. Edit any of them below; leave a box as it is to keep the default."
+msgstr ""
+
+#: includes/class-settings.php:352
+msgid "Message texts"
+msgstr ""
+
+#: includes/class-settings.php:360
+msgid "Placeholders: {first_name} {order_number} {total} {items} {store_name} {confirm_link} {cancel_link}"
+msgstr ""
+
+#: includes/class-settings.php:364
+msgid "Follow-up after (hours)"
+msgstr ""
+
+#: includes/class-settings.php:367
+msgid "A buyer who has not pressed a link this many hours after your message shows under \"No reply yet\" in the Confirm queue, with a button for one follow-up message. The same delay after the follow-up, you can mark the order \"no reply\"."
+msgstr ""
+
+#: includes/class-settings.php:371
+msgid "Follow-up texts"
+msgstr ""
+
+#: includes/class-settings.php:379
+msgid "Sent with fresh confirm and cancel links. Same placeholders as the message."
+msgstr ""
+
+#: includes/class-settings.php:383
+msgid "Link validity (hours)"
+msgstr ""
+
+#: includes/class-settings.php:387 includes/class-wizard.php:235
+msgid "Store WhatsApp number"
+msgstr ""
+
+#: includes/class-settings.php:390
+msgid "Digits with the country code. Shown as a contact button on the page the buyer sees after a link click."
+msgstr ""
+
+#: includes/class-settings.php:394
+msgid "Thank-you page button"
+msgstr ""
+
+#: includes/class-settings.php:396
+msgid "Show a \"Confirm my order now\" button on the order received page of cash-on-delivery orders."
+msgstr ""
+
+#: includes/class-settings.php:400
+msgid "Savings estimate"
+msgstr ""
+
+#: includes/class-settings.php:403
+msgid "Cost of one refused parcel"
+msgstr ""
+
+#: includes/class-settings.php:406 includes/class-wizard.php:240
+msgid "Currency code"
+msgstr ""
+
+#: includes/class-settings.php:407
+msgid "Average round-trip shipping cost you pay when a buyer refuses a parcel, and its currency code (default: the store currency). Used for an ESTIMATE of the money saved by orders cancelled before shipping."
+msgstr ""
+
+#: includes/class-slip-controller.php:92
+msgid "Print packing slip"
+msgstr ""
+
+#: includes/class-slip-controller.php:110
+msgid "Print packing slips"
+msgstr ""
+
+#: includes/class-slip-controller.php:151
+msgid "No order to print. Select orders you are allowed to edit."
+msgstr ""
+
+#: includes/class-slip-controller.php:199
+msgid "This print link has expired or is not valid. Open the order again and click \"Print packing slip\"."
+msgstr ""
+
+#: includes/class-slip-controller.php:202
+msgid "You do not have permission to print orders."
+msgstr ""
+
+#: includes/class-wizard.php:74 includes/class-wizard.php:223
+msgid "Quick Confirm setup"
+msgstr ""
+
+#: includes/class-wizard.php:225
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/class-wizard.php:227
+msgid "Enter your own WhatsApp number with the country code (digits only)."
+msgstr ""
+
+#: includes/class-wizard.php:233
+msgid "Your store WhatsApp number"
+msgstr ""
+
+#: includes/class-wizard.php:234
+msgid "Buyers see a contact button with this number on the page they land on after pressing a confirm or cancel link. Digits with the country code, for example 21620123456."
+msgstr ""
+
+#: includes/class-wizard.php:237
+msgid "What does a refused parcel cost you?"
+msgstr ""
+
+#: includes/class-wizard.php:238
+msgid "The average round-trip shipping cost you pay when a buyer refuses a parcel. It is only used for an estimate of the money saved on the dashboard."
+msgstr ""
+
+#: includes/class-wizard.php:239
+msgid "Cost"
+msgstr ""
+
+#: includes/class-wizard.php:242
+msgid "Message language and a test"
+msgstr ""
+
+#: includes/class-wizard.php:248
+msgid "Send a test message to your own WhatsApp: it uses a made-up order, and its confirm and cancel links open a clearly marked preview that changes nothing."
+msgstr ""
+
+#: includes/class-wizard.php:249
+msgid "Your WhatsApp number"
+msgstr ""
+
+#: includes/class-wizard.php:250
+msgid "Send a test to myself"
+msgstr ""
+
+#: includes/class-wizard.php:252
+msgid "Finish"
+msgstr ""
+
+#: includes/class-wizard.php:252
+msgid "Save and continue"
+msgstr ""
+
+#: includes/class-wizard.php:253
+msgid "Skip setup"
+msgstr ""
+

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Takeed COD Buyer Confirmation for WooCommerce: live preview",
+    "description": "A demo store with cash on delivery on and three demo orders waiting in the Confirm queue. Fake data only. Opening WhatsApp needs a phone with WhatsApp; nothing is sent from this demo.",
+    "author": "anishamdi",
+    "categories": [
+      "woocommerce"
+    ]
+  },
+  "landingPage": "/wp-admin/admin.php?page=codcw-queue",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "takeed-cod-order-confirmation"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n// Store basics: Tunisia, TND, cash on delivery on. Fake data only.\nupdate_option( 'woocommerce_default_country', 'TN' );\nupdate_option( 'woocommerce_currency', 'TND' );\nupdate_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Cash on delivery', 'description' => 'Pay with cash when the parcel arrives.', 'enable_for_methods' => array() ) );\nupdate_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );\nupdate_option( 'woocommerce_task_list_hidden', 'yes' );\n// No WooCommerce welcome redirect: the demo opens on the Confirm queue.\ndelete_transient( '_wc_activation_redirect' );\nupdate_option( 'blogname', 'Demo Shop' );\n// Skip the setup wizard of the plugin so the demo lands straight on the Confirm queue.\nupdate_option( 'codcw_wizard_done', '1' );\ndelete_option( 'codcw_wizard_redirect' );\nupdate_option( 'codcw_settings', array_merge( (array) get_option( 'codcw_settings', array() ), array( 'qc_template' => 'ar', 'store_whatsapp' => '21600000000', 'shipping_cost' => '8', 'shipping_currency' => 'TND' ) ) );\n$people = array(\n\tarray( 'Amira', 'Demo', '20 000 001', 'Linen shirt', 45 ),\n\tarray( 'Karim', 'Demo', '20 000 002', 'Canvas bag', 29.5 ),\n\tarray( 'Sara', 'Demo', '20 000 003', 'Leather wallet', 62 ),\n);\nforeach ( $people as $i => $p ) {\n\t$product = new WC_Product_Simple();\n\t$product->set_name( $p[3] );\n\t$product->set_regular_price( (string) $p[4] );\n\t$product->save();\n\t$order = wc_create_order();\n\t$order->add_product( $product, 1 );\n\t$order->set_payment_method( 'cod' );\n\t$order->set_payment_method_title( 'Cash on delivery' );\n\t$order->set_billing_first_name( $p[0] );\n\t$order->set_billing_last_name( $p[1] );\n\t$order->set_billing_phone( $p[2] );\n\t$order->set_billing_email( 'demo' . ( $i + 1 ) . '@example.com' );\n\t$order->set_billing_country( 'TN' );\n\t$order->set_billing_city( 'Tunis' );\n\t$order->set_billing_address_1( '1 Demo Street' );\n\t$order->calculate_totals();\n\t$order->set_status( 'processing' );\n\t$order->save();\n}\n"
+    }
+  ]
+}

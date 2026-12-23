@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Takeed Payment Monitor icon. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <!-- Receipt -->
+  <path d="M60 40 h112 a8 8 0 0 1 8 8 v152 l-14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 z" fill="#ffffff"/>
+  <g fill="#134e4a">
+    <rect x="76" y="62" width="64" height="12" rx="3"/>
+    <rect x="76" y="92" width="88" height="10" rx="3" opacity="0.35"/>
+    <rect x="76" y="116" width="76" height="10" rx="3" opacity="0.35"/>
+    <rect x="76" y="140" width="56" height="10" rx="3" opacity="0.35"/>
+  </g>
+  <!-- Alert badge -->
+  <circle cx="184" cy="180" r="48" fill="#f59e0b"/>
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M184 154 v32"/>
+  </g>
+  <circle cx="184" cy="204" r="6" fill="#ffffff"/>
+</svg>

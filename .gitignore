@@ -1,0 +1,7 @@
+wp-plugin/dist/
+.phpunit.result.cache
+wp-refusal-guard/dist/
+wp-link-checker/dist/
+wp-order-sheets/dist/
+wp-payment-monitor/dist/
+e2e/screenshots-out-quick/

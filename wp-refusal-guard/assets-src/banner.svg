@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="250" viewBox="0 0 772 250">
+  <!-- Takeed Refusal Guard banner. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#064a30"/>
+      <stop offset="1" stop-color="#0b7a4b"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c48f"/>
+      <stop offset="1" stop-color="#d6a865"/>
+    </linearGradient>
+  </defs>
+  <rect width="772" height="250" fill="url(#bg)"/>
+  <circle cx="640" cy="125" r="150" fill="#ffffff" opacity="0.05"/>
+  <circle cx="640" cy="125" r="100" fill="#ffffff" opacity="0.05"/>
+
+  <g font-family="Inter, sans-serif">
+    <text x="44" y="92" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-1">Takeed Refusal Guard</text>
+    <text x="46" y="128" font-size="19" font-weight="500" fill="#c9f0dc">Remember who refused a cash-on-delivery parcel.</text>
+    <text x="46" y="152" font-size="19" font-weight="500" fill="#c9f0dc">Tag, hide COD or warn on the next order.</text>
+
+    <g font-size="14" font-weight="600" fill="#064a30">
+      <rect x="44" y="184" width="92" height="32" rx="16" fill="#ffffff"/>
+      <text x="90" y="205" text-anchor="middle">Tag only</text>
+      <rect x="146" y="184" width="98" height="32" rx="16" fill="#ffffff" opacity="0.92"/>
+      <text x="195" y="205" text-anchor="middle">Hide COD</text>
+      <rect x="254" y="184" width="124" height="32" rx="16" fill="#ffffff" opacity="0.92"/>
+      <text x="316" y="205" text-anchor="middle">Show a notice</text>
+    </g>
+  </g>
+
+  <!-- Parcel -->
+  <g transform="translate(548 62)">
+    <polygon points="0,30 80,0 160,30 80,60" fill="#f3d6aa"/>
+    <polygon points="0,30 80,60 80,150 0,120" fill="url(#box)"/>
+    <polygon points="160,30 80,60 80,150 160,120" fill="#c2914f"/>
+    <polygon points="40,15 120,45 120,75 108,70 108,50 28,20" fill="#ffffff" opacity="0.55"/>
+  </g>
+  <!-- Shield -->
+  <g transform="translate(646 118)">
+    <path d="M40 0 l40 14 v32 c0 26 -17 44 -40 52 c-23 -8 -40 -26 -40 -52 v-32 z" fill="#ffffff"/>
+    <path d="M40 11 l30 10 v25 c0 20 -13 34 -30 41 c-17 -7 -30 -21 -30 -41 v-25 z" fill="#18a865"/>
+    <path d="M27 48 l10 10 l18 -20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

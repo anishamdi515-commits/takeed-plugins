@@ -1,0 +1,36 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Takeed Link Checker: live preview",
+    "description": "A demo site with three posts and their links already found, waiting for their first check. A link is reported broken only after it fails on three different days. Fake data only.",
+    "author": "anishamdi",
+    "categories": [
+      "site-health"
+    ]
+  },
+  "landingPage": "/wp-admin/tools.php?page=takeed-link-checker",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "takeed-link-checker"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n// Demo content with one working link and two broken ones. Fake data only.\nupdate_option( 'blogname', 'Demo Site' );\n$posts = array(\n\tarray( 'Welcome to the demo', 'Read the <a href=\"https://wordpress.org/\">WordPress.org home page</a> to get started.' ),\n\tarray( 'Our old partners', 'This partner page has moved: <a href=\"https://wordpress.org/this-page-does-not-exist-takeed-demo/\">partner page</a>.' ),\n\tarray( 'Spring sale', 'See the <a href=\"https://example.invalid/sale\">sale page</a> for details.' ),\n);\nforeach ( $posts as $p ) {\n\twp_insert_post( array( 'post_title' => $p[0], 'post_content' => $p[1], 'post_status' => 'publish', 'post_type' => 'post' ) );\n}\n"
+    }
+  ]
+}

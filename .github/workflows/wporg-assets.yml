@@ -1,0 +1,109 @@
+name: wporg-assets
+
+# Publishes ONLY the images and the Live Preview blueprint in a plugin's .wordpress-org/ (SVN assets/) and, because the plugin page reads its screenshot
+# captions from readme.txt, the readme.txt copies in trunk and tags/<Stable tag>, for the same version already live.
+# It never creates a tag, never changes the Stable tag and never touches plugin code. wporg-deploy always does
+# trunk + tag + assets and stops at "already published" for a version that is live, so use this one for image changes.
+#
+# Run: Actions -> wporg-assets -> Run workflow (branch: main), pick the plugin. dry_run (default ON) shows exactly what would change
+# in SVN and commits nothing; untick it for the real publish. No other trigger: no push, no tag, no schedule.
+# Secrets: SVN_USERNAME (anishamdi, case sensitive), SVN_PASSWORD (the same ones wporg-deploy uses).
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 'Which plugin'
+        type: choice
+        default: takeed-cod-order-confirmation
+        options:
+          - takeed-cod-order-confirmation
+          - takeed-refusal-guard
+          - takeed-link-checker
+      dry_run:
+        description: 'Dry run: show the SVN changes, do not commit'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# The same group as wporg-deploy: never two SVN writers at once, and never cancel one half way through a commit.
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+# Each plugin's folder in this repo: wp-plugin keeps its assets at the repo root, the others inside their folder.
+env:
+  SLUG: ${{ inputs.plugin }}
+  PLUGIN_DIR: ${{ inputs.plugin == 'takeed-refusal-guard' && 'wp-refusal-guard' || inputs.plugin == 'takeed-link-checker' && 'wp-link-checker' || 'wp-plugin' }}
+  ASSETS_DIR: ${{ inputs.plugin == 'takeed-refusal-guard' && 'wp-refusal-guard/.wordpress-org' || inputs.plugin == 'takeed-link-checker' && 'wp-link-checker/.wordpress-org' || '.wordpress-org' }}
+  SVN_URL: https://plugins.svn.wordpress.org/${{ inputs.plugin }}
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: echo "::error::Run this workflow from the main branch only."; exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: Install Subversion
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion
+
+      - name: Release checks (version, readme, image sizes, one screenshot per caption)
+        run: bash "$PLUGIN_DIR/check-release.sh"
+
+      # Read-only (no credentials). Refuses anything that is not an image change for the version that is live:
+      # the Stable tag must be the same in this repo and in SVN trunk, tags/<Stable tag> must already exist,
+      # the readme may differ from SVN only inside "== Screenshots ==", and only assets/ files may change.
+      - name: Preflight and dry run (SVN diff, nothing committed)
+        run: |
+          set -euo pipefail
+          readme="${PLUGIN_DIR}/${SLUG}/readme.txt"
+          main="${PLUGIN_DIR}/${SLUG}/${SLUG}.php"
+          stable="$(sed -n 's/^Stable tag: *//p' "$readme" | head -1 | tr -d '\r')"
+          version="$(sed -n 's/^ \* Version: *//p' "$main" | head -1 | tr -d '\r')"
+          [ -n "$stable" ] && [ "$stable" = "$version" ] || { echo "::error::Stable tag '$stable' != plugin Version '$version'"; exit 1; }
+          work="$(mktemp -d)"
+          svn checkout --quiet --depth immediates "$SVN_URL" "$work"
+          svn update --quiet --set-depth infinity "$work/assets" "$work/trunk"
+          svn info "$SVN_URL/tags/$stable" >/dev/null 2>&1 || { echo "::error::tags/$stable does not exist in SVN: this workflow never creates a tag (use wporg-deploy)"; exit 1; }
+          svn update --quiet --set-depth infinity "$work/tags/$stable"
+          [ "$(sed -n 's/^Stable tag: *//p' "$work/trunk/readme.txt" | head -1 | tr -d '\r')" = "$stable" ] || { echo "::error::SVN trunk Stable tag differs from $stable: refusing to change it"; exit 1; }
+          # The readme may differ from SVN only inside the screenshots section.
+          strip() { awk '/^== Screenshots ==/{skip=1; next} /^== /{skip=0} !skip' "$1"; }
+          for old in "$work/trunk/readme.txt" "$work/tags/$stable/readme.txt"; do
+            diff <(strip "$old") <(strip "$readme") >/dev/null || { echo "::error::readme.txt differs from SVN outside '== Screenshots ==' ($old): use wporg-deploy"; diff <(strip "$old") <(strip "$readme") | head -20; exit 1; }
+          done
+          # What the publish step will do: assets/ mirrors .wordpress-org/ (the action uses rsync --delete), the readme is copied.
+          rsync -rc "$ASSETS_DIR/" "$work/assets/" --delete --delete-excluded
+          cp "$readme" "$work/trunk/readme.txt"
+          cp "$readme" "$work/tags/$stable/readme.txt"
+          cd "$work"
+          svn add --force --quiet assets
+          svn status | grep '^!' | sed 's/! *//' | xargs -r -I% svn rm --quiet %@ || true
+          echo "---- SVN status ----"; svn status
+          unexpected="$(svn status | grep -v '^$' | grep -vE "^[AMD] +(assets/(blueprints/)?[^/]+|trunk/readme\.txt|tags/${stable}/readme\.txt)$" || true)"
+          [ -z "$unexpected" ] || { echo "::error::unexpected changes: $unexpected"; exit 1; }
+          deleted="$(svn status | grep -E '^D' | grep -vE ' assets/screenshot-[0-9]+\.png$' || true)"
+          [ -z "$deleted" ] || { echo "::error::this would delete assets other than old screenshots: $deleted"; exit 1; }
+          echo "ok: $(svn status | wc -l) path(s) would change; stable tag $stable untouched, no tag created"
+
+      # 10up/action-wordpress-plugin-asset-update 2.2.0 (latest release), pinned to its commit.
+      # IGNORE_OTHER_FILES=true: only readme.txt (from the workspace root) goes to trunk; no plugin file is synced.
+      # The action has no dry-run of its own: the step above is the dry run, and this one is skipped when dry_run is on.
+      - name: Stage readme.txt where the action reads it (workspace only, not committed)
+        if: ${{ !inputs.dry_run }}
+        run: cp "${PLUGIN_DIR}/${SLUG}/readme.txt" readme.txt
+
+      - name: Publish assets to WordPress.org
+        if: ${{ !inputs.dry_run }}
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          ASSETS_DIR: ${{ env.ASSETS_DIR }}
+          IGNORE_OTHER_FILES: 'true'

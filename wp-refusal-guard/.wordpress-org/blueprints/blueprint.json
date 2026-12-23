@@ -1,0 +1,46 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Takeed Refusal Guard for WooCommerce: live preview",
+    "description": "A demo store with cash on delivery on. One demo customer has two parcels refused at delivery, so you can see the refusal history and the checkout rules. Fake data only.",
+    "author": "anishamdi",
+    "categories": [
+      "woocommerce"
+    ]
+  },
+  "landingPage": "/wp-admin/admin.php?page=takrg-settings",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "takeed-refusal-guard"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n// Store basics: Tunisia, TND, cash on delivery on. Fake data only.\nupdate_option( 'woocommerce_default_country', 'TN' );\nupdate_option( 'woocommerce_currency', 'TND' );\nupdate_option( 'woocommerce_cod_settings', array( 'enabled' => 'yes', 'title' => 'Cash on delivery', 'description' => 'Pay with cash when the parcel arrives.', 'enable_for_methods' => array() ) );\nupdate_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );\nupdate_option( 'woocommerce_task_list_hidden', 'yes' );\ndelete_transient( '_wc_activation_redirect' );\nupdate_option( 'blogname', 'Demo Shop' );\n$product = new WC_Product_Simple();\n$product->set_name( 'Linen shirt' );\n$product->set_regular_price( '45' );\n$product->save();\n// One demo customer refused two COD parcels; a second customer has a clean history.\n$orders = array(\n\tarray( 'Karim', '20 000 002', 'takeed-refused' ),\n\tarray( 'Karim', '20 000 002', 'takeed-refused' ),\n\tarray( 'Amira', '20 000 001', 'completed' ),\n\tarray( 'Karim', '20 000 002', 'processing' ),\n);\nforeach ( $orders as $i => $o ) {\n\t$order = wc_create_order();\n\t$order->add_product( $product, 1 );\n\t$order->set_payment_method( 'cod' );\n\t$order->set_payment_method_title( 'Cash on delivery' );\n\t$order->set_billing_first_name( $o[0] );\n\t$order->set_billing_last_name( 'Demo' );\n\t$order->set_billing_phone( $o[1] );\n\t$order->set_billing_email( strtolower( $o[0] ) . '@example.com' );\n\t$order->set_billing_country( 'TN' );\n\t$order->set_billing_city( 'Tunis' );\n\t$order->set_billing_address_1( '1 Demo Street' );\n\t$order->calculate_totals();\n\t$order->save();\n\t$order->update_status( 'processing' );\n\tif ( 'processing' !== $o[2] ) {\n\t\t$order->update_status( $o[2] );\n\t}\n}\n"
+    }
+  ]
+}

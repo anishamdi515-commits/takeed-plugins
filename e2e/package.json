@@ -1,0 +1,16 @@
+{
+  "name": "cod-confirm-e2e",
+  "private": true,
+  "description": "End-to-end harness for cod-confirm: fake Meta Graph API + scripted WhatsApp scenarios",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node run.js --target all",
+    "test:reference": "node run.js --target reference",
+    "test:sheets": "node run.js --target sheets",
+    "test:wp": "node run.js --target wordpress",
+    "test:wp:fixture": "E2E_WP_PLUGIN=fixture node run.js --target wordpress",
+    "selftest": "node selftest.js",
+    "fake-graph": "node fake-graph/server.js"
+  }
+}

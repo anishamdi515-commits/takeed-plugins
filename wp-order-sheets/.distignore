@@ -1,0 +1,13 @@
+# What must NOT go to WordPress.org (applied by build.sh to takeed-order-sheet-sync/, rsync --exclude-from syntax).
+# WordPress.org serves translations as language packs: only the .pot ships.
+*.po
+*.mo
+.git*
+.distignore
+.DS_Store
+.phpunit.result.cache
+node_modules/
+tests/
+phpunit.xml
+*.zip
+*.log

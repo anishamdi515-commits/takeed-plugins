@@ -1,0 +1,76 @@
+name: order-sheets-deploy
+
+# Publishes Takeed Order Sheet Sync to WordPress.org (SVN trunk + tags/<version> + assets).
+#   Actions -> order-sheets-deploy -> "Run workflow" (branch: main). dry_run is ON by default: run it first, read the
+#   SVN changes in the log, then run again with dry_run unticked for the real publish.
+# Never starts by itself: no push, no tag, no schedule. It creates no GitHub tag or release (the SVN tag is made by the
+# deploy action). Re-running a published version is safe: the deploy action stops at "already published".
+# Secrets: SVN_USERNAME (anishamdi, case sensitive) and SVN_PASSWORD (the same ones the other deploy workflows use).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: do everything except the SVN commit'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never two SVN writers at once (the same group as wporg-deploy), and never cancel one half way through a commit.
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+env:
+  SLUG: takeed-order-sheet-sync
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: echo "::error::Run this workflow from the main branch only."; exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: Version
+        id: v
+        run: |
+          version="$(sed -n 's/^ \* Version: *//p' "wp-order-sheets/${SLUG}/${SLUG}.php" | head -1 | tr -d '\r')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $SLUG $version"
+
+      - name: Release checks (Version = Stable tag; text domain; readme; assets)
+        run: bash wp-order-sheets/check-release.sh
+
+      - name: Build the package
+        run: |
+          bash wp-order-sheets/build.sh
+          unzip -l "wp-order-sheets/dist/${SLUG}.zip"
+          sha256sum "wp-order-sheets/dist/${SLUG}.zip"
+
+      - name: WordPress Plugin Check (must pass before anything is published)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-order-sheets/dist/takeed-order-sheet-sync
+          strict: true
+
+      - name: Deploy to WordPress.org
+        # 10up/action-wordpress-plugin-deploy 2.3.0, pinned to its commit (same as the other deploy workflows).
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD_DIR: wp-order-sheets/dist/takeed-order-sheet-sync
+          ASSETS_DIR: wp-order-sheets/.wordpress-org
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.SLUG }}-${{ steps.v.outputs.version }}-zip
+          path: wp-order-sheets/dist/takeed-order-sheet-sync.zip

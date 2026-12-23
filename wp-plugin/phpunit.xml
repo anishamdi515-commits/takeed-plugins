@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="plugin">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <coverage>
+        <include>
+            <directory suffix=".php">takeed-cod-order-confirmation</directory>
+        </include>
+        <exclude>
+            <file>takeed-cod-order-confirmation/uninstall.php</file>
+        </exclude>
+    </coverage>
+</phpunit>

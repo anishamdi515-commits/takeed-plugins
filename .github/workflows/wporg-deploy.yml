@@ -1,0 +1,115 @@
+name: wporg-deploy
+
+# Publishes the plugin to WordPress.org (SVN trunk + tags/<version> + assets). Two ways to start it, both ending the same way:
+#
+#   A. Actions -> wporg-deploy -> "Run workflow" (branch: main). Leave "version" empty to use the plugin header Version.
+#      After a successful SVN deploy it creates the GitHub tag + release v<version> (title and notes from
+#      .github/release-notes/<version>.md). Tick "dry_run" to test everything except the commit and the release.
+#   B. Publish a GitHub release by hand (tag v<version>): the same checks and deploy run; pre-releases are skipped.
+#
+# Never starts by itself: no push, no tag, no schedule. Re-running a published version is safe: the deploy action
+# stops at "already published" and the release step skips an existing release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 1.0.0 (empty = the plugin header Version)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run: do everything except the SVN commit and the GitHub release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # only the dispatch path uses it (creates the tag + release); nothing else writes
+
+# Never two deploys at once, and never cancel one half way through an SVN commit.
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+env:
+  SLUG: takeed-cod-order-confirmation
+
+jobs:
+  deploy:
+    if: ${{ github.event_name != 'release' || !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' }}
+        run: echo "::error::Run this workflow from the main branch only."; exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: Version and tag
+        id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$EVENT" = "release" ]; then
+            tag="$RELEASE_TAG"; version="${tag#v}"
+          else
+            version="${INPUT_VERSION#v}"
+            if [ -z "$version" ]; then
+              version="$(sed -n 's/^ \* Version: *//p' "wp-plugin/${SLUG}/${SLUG}.php" | head -1 | tr -d '\r')"
+            fi
+            tag="v$version"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $SLUG $version (tag $tag)"
+
+      - name: Release checks (tag = plugin Version = Stable tag; text domain; assets; release notes)
+        env:
+          TAG: ${{ steps.v.outputs.tag }}
+        run: bash wp-plugin/check-release.sh "$TAG"
+
+      # The same package the package-plugin workflow builds. wp-plugin/.distignore decides what is left out.
+      - name: Build the package
+        run: |
+          bash wp-plugin/build.sh
+          unzip -l "wp-plugin/dist/${SLUG}.zip"
+
+      - name: WordPress Plugin Check (must pass before anything is published)
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-plugin/dist/takeed-cod-order-confirmation
+
+      - name: Deploy to WordPress.org
+        # 10up/action-wordpress-plugin-deploy 2.3.0, pinned to its commit.
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        with:
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD_DIR: wp-plugin/dist/takeed-cod-order-confirmation
+          ASSETS_DIR: .wordpress-org
+
+      # After a successful deploy only, so a failed deploy never leaves a release behind. Skips an existing release.
+      - name: Create the GitHub release
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists: nothing to create."
+          else
+            name="$(sed -n 's/^ \* Plugin Name: *//p' "wp-plugin/${SLUG}/${SLUG}.php" | head -1 | tr -d '\r')"
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$name $VERSION" --notes-file ".github/release-notes/$VERSION.md"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.SLUG }}-${{ steps.v.outputs.version }}-zip
+          path: wp-plugin/dist/takeed-cod-order-confirmation.zip

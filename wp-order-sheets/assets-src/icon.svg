@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Takeed Order Sheet Sync icon. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#0f1f4d"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <!-- Sheet -->
+  <rect x="44" y="46" width="132" height="164" rx="12" fill="#ffffff"/>
+  <rect x="44" y="46" width="132" height="34" rx="12" fill="#c7d2fe"/>
+  <rect x="44" y="68" width="132" height="12" fill="#c7d2fe"/>
+  <g stroke="#cbd5e1" stroke-width="3">
+    <line x1="84" y1="80" x2="84" y2="210"/>
+    <line x1="44" y1="112" x2="176" y2="112"/>
+    <line x1="44" y1="144" x2="176" y2="144"/>
+    <line x1="44" y1="176" x2="176" y2="176"/>
+  </g>
+  <g fill="#1e3a8a">
+    <rect x="54" y="90" width="20" height="12" rx="3"/>
+    <rect x="94" y="90" width="66" height="12" rx="3"/>
+    <rect x="54" y="122" width="20" height="12" rx="3"/>
+    <rect x="94" y="122" width="52" height="12" rx="3"/>
+    <rect x="54" y="154" width="20" height="12" rx="3"/>
+    <rect x="94" y="154" width="60" height="12" rx="3"/>
+  </g>
+  <!-- Sync badge -->
+  <circle cx="186" cy="182" r="46" fill="#f59e0b"/>
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 176 a24 24 0 0 1 40 -12"/>
+    <path d="M208 188 a24 24 0 0 1 -40 12"/>
+    <path d="M206 150 v16 h-16"/>
+    <path d="M166 214 v-16 h16"/>
+  </g>
+</svg>

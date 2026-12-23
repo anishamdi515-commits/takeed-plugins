@@ -1,0 +1,9 @@
+# Cloudflare Worker config (free plan). Secrets are NOT stored here:
+#   npx wrangler secret put WA_VERIFY_TOKEN
+#   npx wrangler secret put META_APP_SECRET
+#   npx wrangler secret put APPS_SCRIPT_URL
+#   npx wrangler secret put RELAY_SHARED_SECRET
+name = "cod-confirm-relay"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true

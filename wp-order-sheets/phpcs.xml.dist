@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="Takeed Order Sheet Sync">
+	<description>WordPress Coding Standards for the shipped plugin (takeed-order-sheet-sync/).</description>
+	<file>takeed-order-sheet-sync</file>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="takeed-order-sheet-sync"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="takeos"/>
+				<element value="Takeos"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

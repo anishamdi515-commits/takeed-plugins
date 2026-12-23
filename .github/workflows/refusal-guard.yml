@@ -1,0 +1,114 @@
+name: refusal-guard
+
+# Takeed Refusal Guard for WooCommerce (wp-refusal-guard/): unit tests, real WordPress + WooCommerce tests
+# (classic and HPOS order storage, classic and block checkout), the release zip and the official Plugin Check.
+# Download the zip from the run's artifacts: "takeed-refusal-guard-zip".
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'wp-refusal-guard/**'
+      - 'e2e/wp/provision.js'
+      - 'tests/check-links-selftest.sh'
+      - '.github/workflows/refusal-guard.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wp-refusal-guard/**'
+      - 'e2e/wp/provision.js'
+      - 'tests/check-links-selftest.sh'
+      - '.github/workflows/refusal-guard.yml'
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    defaults: { run: { working-directory: wp-refusal-guard } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
+          tools: phpunit:9.6
+      - run: phpunit
+
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: composer }
+      - name: WordPress Coding Standards (dev tool only, never shipped)
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet "wp-coding-standards/wpcs:^3" "phpcompatibility/phpcompatibility-wp:*"
+      - name: PHPCS
+        working-directory: wp-refusal-guard
+        run: "$(composer global config bin-dir --absolute --quiet)/phpcs --standard=phpcs.xml.dist"
+
+  wordpress-real:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # "latest" = the current stable WordPress; the other entry is the newest 7.2 release candidate (final release 2026-12-08).
+        # 7.2 is final (2026-12-08). When a 7.3 pre-release exists, change 7.2 to it.
+        wp: ['latest', '7.2']
+    env:
+      E2E_WP_VERSION: ${{ matrix.wp }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'pdo_sqlite, curl, zip' }
+      # Classic (posts) order storage, then HPOS. Each: classic + block checkout, actions tag / hide / notice, uninstall.
+      - run: node wp-refusal-guard/e2e/run.js --json e2e-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: refusal-guard-e2e-results-${{ matrix.wp }}
+          path: e2e-results.json
+          if-no-files-found: warn
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Release checks
+        run: bash wp-refusal-guard/check-release.sh
+
+      # Proves the link checker's verdicts offline (local server: 200 ok, 404 fail, unresolvable domain fail, refused port warn).
+      - name: Link checker self-test
+        run: bash tests/check-links-selftest.sh
+
+      # A real request to every URL of the plugin header and readme.txt (Author URI, license): no dead link, no Plugin URI.
+      - name: Links
+        run: bash wp-refusal-guard/check-links.sh
+
+      # The .pot must match the source strings.
+      - name: .pot is up to date
+        run: |
+          php wp-refusal-guard/make-pot.php
+          git diff --exit-code -- wp-refusal-guard/takeed-refusal-guard/languages
+
+      - name: Build release zip
+        run: |
+          bash wp-refusal-guard/build.sh
+          unzip -l wp-refusal-guard/dist/takeed-refusal-guard.zip
+          sha256sum wp-refusal-guard/dist/takeed-refusal-guard.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: takeed-refusal-guard-zip
+          path: wp-refusal-guard/dist/takeed-refusal-guard.zip
+
+      - name: WordPress Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-refusal-guard/dist/takeed-refusal-guard

@@ -1,0 +1,106 @@
+/* Takeed Order Sheet Sync admin. Logical properties only, so the page mirrors in right-to-left languages. */
+.takeos-wrap .takeos-health {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-inline-start: 4px solid #2271b1;
+	padding: 4px 16px 12px;
+	margin-block: 16px;
+	max-inline-size: 760px;
+}
+.takeos-wrap .takeos-health dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	margin: 0;
+}
+.takeos-wrap .takeos-health dt {
+	font-weight: 600;
+}
+.takeos-wrap .takeos-health dd {
+	margin: 0;
+}
+.takeos-wrap .takeos-last-error {
+	color: #b32d2e;
+}
+.takeos-wrap .takeos-steps {
+	margin-inline-start: 1.5em;
+	max-inline-size: 960px;
+}
+.takeos-wrap .takeos-steps h2 {
+	margin-block: 1.2em 0.4em;
+}
+.takeos-wrap .takeos-code {
+	font-size: 12px;
+	white-space: pre;
+	text-align: left;
+	direction: ltr;
+}
+.takeos-wrap input[dir="ltr"] {
+	text-align: left;
+}
+.takeos-wrap .takeos-inline-form {
+	display: inline-block;
+	margin-block: 4px;
+	margin-inline-end: 8px;
+}
+.takeos-wrap .takeos-columns {
+	max-inline-size: 480px;
+}
+.takeos-wrap .takeos-column {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 6px 10px;
+	margin: 0 0 -1px;
+}
+.takeos-wrap .takeos-fixed {
+	background: #f6f7f7;
+}
+.takeos-wrap .takeos-move button {
+	font-size: 16px;
+	padding-inline: 4px;
+	text-decoration: none;
+}
+.takeos-wrap .takeos-log td.takeos-error {
+	max-inline-size: 360px;
+	overflow-wrap: anywhere;
+}
+.takeos-wrap .takeos-state {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+}
+.takeos-wrap .takeos-state-sent {
+	background: #edfaef;
+	color: #00450c;
+}
+.takeos-wrap .takeos-state-failed {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+.takeos-wrap .takeos-state-pending,
+.takeos-wrap .takeos-state-sending {
+	background: #fcf9e8;
+	color: #614200;
+}
+.takeos-wrap .takeos-progress {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin-block: 12px;
+}
+.takeos-wrap .takeos-progress progress {
+	inline-size: 320px;
+	max-inline-size: 100%;
+	block-size: 18px;
+}
+.takeos-wrap .takeos-status {
+	display: inline-block;
+	margin-inline-end: 12px;
+	margin-block-end: 4px;
+}

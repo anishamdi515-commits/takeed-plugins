@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Takeed Refusal Guard icon. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b7a4b"/>
+      <stop offset="1" stop-color="#064a30"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c48f"/>
+      <stop offset="1" stop-color="#d6a865"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <g transform="translate(30 50)">
+    <polygon points="0,34 90,0 180,34 90,68" fill="#f3d6aa"/>
+    <polygon points="0,34 90,68 90,170 0,136" fill="url(#box)"/>
+    <polygon points="180,34 90,68 90,170 180,136" fill="#c2914f"/>
+    <polygon points="45,17 135,51 135,84 122,79 122,57 32,23" fill="#ffffff" opacity="0.55"/>
+  </g>
+  <!-- Shield -->
+  <path d="M184 122 l46 16 v36 c0 30 -20 50 -46 60 c-26 -10 -46 -30 -46 -60 v-36 z" fill="#ffffff"/>
+  <path d="M184 134 l35 12 v28 c0 23 -15 39 -35 47 c-20 -8 -35 -24 -35 -47 v-28 z" fill="#18a865"/>
+  <path d="M168 177 l12 12 l22 -24" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

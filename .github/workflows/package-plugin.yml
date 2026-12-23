@@ -1,0 +1,98 @@
+name: package-plugin
+
+# Builds the WordPress.org upload zip with wp-plugin/build.sh (bundles /core
+# into includes/core) and runs the official Plugin Check on that build.
+# Download the zip from the run's artifacts.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'wp-plugin/**'
+      - 'core/**'
+      - '.wordpress-org/**'
+      - '.github/release-notes/**'
+      - 'tests/check-links-selftest.sh'
+      - 'tests/wporg-assets-regex-selftest.sh'
+      - '.github/workflows/wporg-assets.yml'
+      - '.github/workflows/package-plugin.yml'
+      - '.github/workflows/wporg-deploy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wp-plugin/**'
+      - 'core/**'
+      - '.wordpress-org/**'
+      - '.github/release-notes/**'
+      - 'tests/check-links-selftest.sh'
+      - 'tests/wporg-assets-regex-selftest.sh'
+      - '.github/workflows/wporg-assets.yml'
+      - '.github/workflows/package-plugin.yml'
+      - '.github/workflows/wporg-deploy.yml'
+
+jobs:
+  # PHPUnit of the plugin with fake WordPress + WooCommerce (wp-plugin/tests), on every supported PHP line.
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3', '8.4']
+    defaults: { run: { working-directory: wp-plugin } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring
+          tools: phpunit:9.6
+      - run: phpunit
+
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: composer }
+      - name: WordPress Coding Standards (dev tool only, never shipped)
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet "wp-coding-standards/wpcs:^3" "phpcompatibility/phpcompatibility-wp:*"
+      - name: PHPCS
+        working-directory: wp-plugin
+        run: "$(composer global config bin-dir --absolute --quiet)/phpcs --standard=phpcs.xml.dist"
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same checks the release workflow runs, minus the tag: Version = Stable tag, text domain, readme captions vs screenshots.
+      - name: Release checks
+        run: bash wp-plugin/check-release.sh
+
+      # Proves the link checker's verdicts offline (local server: 200 ok, 404 fail, unresolvable domain fail, refused port warn).
+      - name: Link checker self-test
+        run: bash tests/check-links-selftest.sh
+
+      # Offline check of the path filter in wporg-assets.yml (never runs that workflow, no SVN).
+      - name: wporg-assets path filter self-test
+        run: bash tests/wporg-assets-regex-selftest.sh
+
+      # A real request to every URL of the plugin header and readme.txt (Author URI, license, WhatsApp terms).
+      - name: Links
+        run: bash wp-plugin/check-links.sh
+
+      - name: Build release zip
+        run: |
+          bash wp-plugin/build.sh
+          unzip -l wp-plugin/dist/takeed-cod-order-confirmation.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: takeed-cod-order-confirmation-zip
+          path: wp-plugin/dist/takeed-cod-order-confirmation.zip
+
+      - name: WordPress Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: wp-plugin/dist/takeed-cod-order-confirmation

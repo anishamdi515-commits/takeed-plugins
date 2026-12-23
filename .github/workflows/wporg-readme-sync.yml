@@ -1,0 +1,99 @@
+name: wporg-readme-sync
+
+# Copies ONE plugin's readme.txt (and ONLY that file) to SVN trunk and tags/<Stable tag> of the plugin's WordPress.org
+# repository, in one SVN commit. No code change, no new tag, no Stable tag change: the Stable tag must equal the plugin
+# Version and an existing tag, and the plugin file in that tag must be identical to main. The live page reads its readme
+# from tags/<Stable tag>, so both copies are updated. Use it for readme-only changes such as "Tested up to".
+# Run: Actions -> wporg-readme-sync -> Run workflow (branch: main), pick the plugin. dry_run (default ON) shows the diff
+# and commits nothing; untick it for the real sync.
+# Secrets: SVN_USERNAME (anishamdi, case sensitive), SVN_PASSWORD. Takeed Order Sheet Sync is not here on purpose
+# (still in WordPress.org review); Takeed Refusal Guard has its own refusal-guard-readme-sync workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 'Plugin whose readme.txt to sync'
+        type: choice
+        required: true
+        options:
+          - takeed-cod-order-confirmation
+          - takeed-link-checker
+      dry_run:
+        description: 'Dry run: show the diff, do not commit'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-svn
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: echo "::error::Run this workflow from the main branch only."; exit 1
+
+      - uses: actions/checkout@v7
+
+      - name: Install Subversion
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion
+
+      - name: Which plugin
+        id: p
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          set -euo pipefail
+          case "$PLUGIN" in
+            takeed-cod-order-confirmation) dir=wp-plugin ;;
+            takeed-link-checker)           dir=wp-link-checker ;;
+            *) echo "::error::unknown plugin '$PLUGIN'"; exit 1 ;;
+          esac
+          echo "slug=$PLUGIN" >> "$GITHUB_OUTPUT"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "plugin=$dir/$PLUGIN" >> "$GITHUB_OUTPUT"
+
+      - name: Check the readme (version, text domain, assets, links to screenshots)
+        env:
+          DIR: ${{ steps.p.outputs.dir }}
+        run: bash "$DIR/check-release.sh"
+
+      - name: Sync readme.txt to trunk and tags/<Stable tag>
+        env:
+          SLUG: ${{ steps.p.outputs.slug }}
+          PLUGIN_DIR: ${{ steps.p.outputs.plugin }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          SVN_URL="https://plugins.svn.wordpress.org/${SLUG}"
+          src="${PLUGIN_DIR}/readme.txt"
+          main="${PLUGIN_DIR}/${SLUG}.php"
+          stable="$(sed -n 's/^Stable tag: *//p' "$src" | head -1 | tr -d '\r')"
+          version="$(sed -n 's/^ \* Version: *//p' "$main" | head -1 | tr -d '\r')"
+          [ -n "$stable" ] && [ "$stable" = "$version" ] || { echo "::error::Stable tag '$stable' != plugin Version '$version'"; exit 1; }
+          svn info "${SVN_URL}/tags/${stable}" >/dev/null 2>&1 || { echo "::error::tags/${stable} does not exist in SVN: this workflow never creates a tag (use the release workflow)"; exit 1; }
+          work="$(mktemp -d)"
+          svn checkout --quiet --depth immediates "$SVN_URL" "$work"
+          svn update --quiet --set-depth infinity "$work/trunk" "$work/tags/$stable"
+          # The tag must already hold this exact release: same plugin file, and trunk must point at the same Stable tag.
+          diff -q "$work/tags/$stable/${SLUG}.php" "$main" >/dev/null || { echo "::error::tags/$stable plugin file differs from main: refusing a readme-only sync"; exit 1; }
+          grep -q "^Stable tag: $stable" "$work/trunk/readme.txt" || { echo "::error::SVN trunk Stable tag differs from $stable: refusing to change it"; exit 1; }
+          cp "$src" "$work/trunk/readme.txt"
+          cp "$src" "$work/tags/$stable/readme.txt"
+          cd "$work"
+          svn status
+          svn diff | head -120
+          changed="$(svn status | grep -c '^M' || true)"
+          echo "modified files: $changed"
+          only="$(svn status | grep -vE '^M +(trunk/readme.txt|tags/[^/]+/readme.txt)$' | grep -v '^$' || true)"
+          [ -z "$only" ] || { echo "::error::unexpected changes: $only"; exit 1; }
+          if [ "$DRY" = "true" ]; then echo "Dry run: no commit."; exit 0; fi
+          [ "$changed" -gt 0 ] || { echo "Nothing to commit."; exit 0; }
+          svn commit --non-interactive --no-auth-cache --username "$SVN_USERNAME" --password "$SVN_PASSWORD" -m "Readme only: tested up to / description (no code change)"

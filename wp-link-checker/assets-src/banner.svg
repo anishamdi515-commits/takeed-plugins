@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="250" viewBox="0 0 772 250">
+  <!-- Takeed Link Checker banner. Original artwork: no third-party logos or trademarks. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#064a30"/>
+      <stop offset="1" stop-color="#0b7a4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="772" height="250" fill="url(#bg)"/>
+  <circle cx="640" cy="125" r="150" fill="#ffffff" opacity="0.05"/>
+  <circle cx="640" cy="125" r="100" fill="#ffffff" opacity="0.05"/>
+  <g font-family="Inter, sans-serif">
+    <text x="44" y="92" font-size="46" font-weight="800" fill="#ffffff" letter-spacing="-1">Takeed Link Checker</text>
+    <text x="46" y="128" font-size="19" font-weight="500" fill="#c9f0dc">Find broken links on your own server.</text>
+    <text x="46" y="152" font-size="19" font-weight="500" fill="#c9f0dc">No account. No card. No limit. No false alarms.</text>
+    <g font-size="14" font-weight="600" fill="#064a30">
+      <rect x="44" y="184" width="86" height="32" rx="16" fill="#ffffff"/>
+      <text x="87" y="205" text-anchor="middle">Broken</text>
+      <rect x="140" y="184" width="104" height="32" rx="16" fill="#ffffff" opacity="0.92"/>
+      <text x="192" y="205" text-anchor="middle">Redirects</text>
+      <rect x="254" y="184" width="150" height="32" rx="16" fill="#ffffff" opacity="0.92"/>
+      <text x="329" y="205" text-anchor="middle">Blocked by site</text>
+    </g>
+  </g>
+  <g transform="translate(556 52)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-35 80 70)" stroke-width="20">
+      <rect x="0" y="50" width="110" height="64" rx="32" stroke="#ffffff"/>
+      <rect x="62" y="50" width="110" height="64" rx="32" stroke="#c9f0dc"/>
+    </g>
+  </g>
+  <circle cx="700" cy="176" r="28" fill="#ffffff"/>
+  <circle cx="700" cy="176" r="22" fill="#18a865"/>
+  <path d="M689 176 l8 8 l14 -15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
