@@ -54,7 +54,7 @@ final class PluginTest extends TAKRG_TestCase {
 			preg_match_all( "/(?:add_action|add_filter|do_action|apply_filters)\(\s*'([^']+)'/", $src, $h );
 			foreach ( $h[1] as $hook ) {
 				$own = 0 === strpos( $hook, 'takrg_' );
-				$wp  = 1 === preg_match( '/^(init|admin_menu|admin_init|admin_notices|rest_request_before_callbacks|plugins_loaded|wp_enqueue_scripts|before_woocommerce_init|wc_order_statuses|woocommerce_|wp_privacy_|manage_|bulk_actions-|handle_bulk_actions-|option_page_capability_takrg|admin_post_takrg_)/', $hook );
+				$wp  = 1 === preg_match( '/^(init|admin_menu|admin_init|admin_enqueue_scripts|admin_notices|rest_request_before_callbacks|plugins_loaded|wp_enqueue_scripts|before_woocommerce_init|wc_order_statuses|woocommerce_|wp_privacy_|manage_|bulk_actions-|handle_bulk_actions-|option_page_capability_takrg|admin_post_takrg_)/', $hook );
 				$this->assertTrue( $own || $wp, "$file hook $hook is neither ours nor a known core hook" );
 			}
 		}

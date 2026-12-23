@@ -548,6 +548,7 @@ final class Quick_Confirm {
 			. '<title>' . esc_html( $title ) . '</title>'
 			. '<style>body{margin:0;background:#f4f6f8;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#1d2327}'
 			. 'main{max-width:420px;margin:12vh auto;padding:28px 24px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);text-align:center}'
+			. '@media(max-width:456px){main{margin:6vh 12px}}'
 			. 'h1{font-size:1.3rem;margin:0 0 .4em}.brand{color:#50575e;font-size:.9rem;margin:0 0 1em}.meta{color:#50575e}.note{background:#fff8e5;border-radius:6px;padding:.5em}'
 			. 'button{display:block;width:100%;border:0;border-radius:8px;padding:14px;font-size:1.05rem;font-weight:600;color:#fff;cursor:pointer;margin-top:1em}'
 			. 'button.yes{background:#007017}button.no{background:#b32d2e}.msg{font-size:1.1rem}.good{color:#007017}.bad{color:#b32d2e}'

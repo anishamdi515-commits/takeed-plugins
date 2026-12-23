@@ -480,7 +480,7 @@ final class TAKELC_Admin {
 			echo '<p class="description">' . esc_html__( 'A link is reported as broken only after it failed on three different days.', 'takeed-link-checker' ) . '</p>';
 		}
 		?>
-		<table class="widefat striped">
+		<div style="overflow-x:auto"><table class="widefat striped">
 			<thead><tr>
 				<th><?php esc_html_e( 'Link', 'takeed-link-checker' ); ?></th>
 				<th><?php esc_html_e( 'Status', 'takeed-link-checker' ); ?></th>
@@ -490,7 +490,17 @@ final class TAKELC_Admin {
 			</tr></thead>
 			<tbody>
 			<?php if ( ! $rows ) : ?>
-				<tr><td colspan="5"><?php esc_html_e( 'Nothing here.', 'takeed-link-checker' ); ?></td></tr>
+				<tr><td colspan="5">
+				<?php
+				if ( 0 === (int) $counts['all'] ) {
+					esc_html_e( 'No links found yet. The first scan runs in the background, a few minutes after activation, and checks a small batch at a time. Come back later: this list fills in by itself.', 'takeed-link-checker' );
+				} elseif ( 'broken' === $tab ) {
+					esc_html_e( 'No broken links so far. Links are rechecked every few days, and only a link that failed on three different days is listed here.', 'takeed-link-checker' );
+				} else {
+					esc_html_e( 'Nothing here.', 'takeed-link-checker' );
+				}
+				?>
+				</td></tr>
 			<?php endif; ?>
 			<?php foreach ( $rows as $row ) : ?>
 				<?php
@@ -572,7 +582,7 @@ final class TAKELC_Admin {
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
-		</table>
+		</table></div>
 		<?php
 		$pages = (int) ceil( $total / self::PER );
 		if ( $pages > 1 ) {

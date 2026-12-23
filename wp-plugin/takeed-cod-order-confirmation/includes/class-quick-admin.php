@@ -543,7 +543,7 @@ final class Quick_Admin {
 		echo '<div class="codcw-card"><h2>' . esc_html__( 'No reply yet', 'takeed-cod-order-confirmation' ) . '</h2><p class="description">';
 		/* translators: %d: number of hours. */
 		echo esc_html( sprintf( _n( 'Buyers who have not pressed a link %d hour after your message. Send one follow-up; if there is still no answer after the same delay, mark the order "no reply" and decide whether to ship it.', 'Buyers who have not pressed a link %d hours after your message. Send one follow-up; if there is still no answer after the same delay, mark the order "no reply" and decide whether to ship it.', $hours, 'takeed-cod-order-confirmation' ), $hours ) );
-		echo '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Order', 'takeed-cod-order-confirmation' ) . '</th><th>' . esc_html__( 'Buyer', 'takeed-cod-order-confirmation' ) . '</th><th>' . esc_html__( 'Last message', 'takeed-cod-order-confirmation' ) . '</th><th></th></tr></thead><tbody>';
+		echo '</p><div style="overflow-x:auto"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Order', 'takeed-cod-order-confirmation' ) . '</th><th>' . esc_html__( 'Buyer', 'takeed-cod-order-confirmation' ) . '</th><th>' . esc_html__( 'Last message', 'takeed-cod-order-confirmation' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( array_slice( $list, 0, self::FOLLOW_SHOWN ) as $row ) {
 			$order  = $row['order'];
 			$remind = Quick_Confirm::FOLLOW_REMIND === $row['next'];
@@ -559,7 +559,7 @@ final class Quick_Admin {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( count( $list ) > self::FOLLOW_SHOWN ) {
 			/* translators: %d: number of orders not shown. */
 			echo '<p>' . esc_html( sprintf( __( '%d more after these.', 'takeed-cod-order-confirmation' ), count( $list ) - self::FOLLOW_SHOWN ) ) . '</p>';

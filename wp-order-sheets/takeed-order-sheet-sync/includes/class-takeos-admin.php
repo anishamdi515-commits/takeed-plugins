@@ -221,7 +221,7 @@ final class Takeos_Admin {
 		wp_nonce_field( 'takeos_save_setup' );
 		echo '<input type="hidden" name="action" value="takeos_save_setup" />';
 		echo '<table class="form-table" role="presentation">';
-		echo '<tr><th scope="row"><label for="takeos-endpoint">' . esc_html__( 'Web app URL', 'takeed-order-sheet-sync' ) . '</label></th><td><input type="url" id="takeos-endpoint" name="takeos_endpoint" class="regular-text code" dir="ltr" value="' . esc_attr( $s['endpoint'] ) . '" placeholder="https://script.google.com/macros/s/.../exec" />';
+		echo '<tr><th scope="row"><label for="takeos-endpoint">' . esc_html__( 'Web app URL', 'takeed-order-sheet-sync' ) . '</label></th><td><input type="url" id="takeos-endpoint" name="takeos_endpoint" class="large-text code" dir="ltr" style="max-width:34em" value="' . esc_attr( $s['endpoint'] ) . '" placeholder="https://script.google.com/macros/s/.../exec" />';
 		echo '<p class="description">' . esc_html__( 'Ends with /exec.', 'takeed-order-sheet-sync' ) . '</p></td></tr>';
 		echo '<tr><th scope="row"><label for="takeos-sheet">' . esc_html__( 'Sheet tab', 'takeed-order-sheet-sync' ) . '</label></th><td><input type="text" id="takeos-sheet" name="takeos_sheet" class="regular-text" value="' . esc_attr( $s['sheet'] ) . '" />';
 		echo '<p class="description">' . esc_html__( 'The tab that receives the orders. It is created if it does not exist.', 'takeed-order-sheet-sync' ) . '</p></td></tr>';

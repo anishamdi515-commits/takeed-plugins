@@ -22,6 +22,7 @@ final class TAKRG_Admin {
 	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_filter( 'option_page_capability_takrg_settings_group', array( __CLASS__, 'capability' ) );
 		add_action( 'admin_post_takrg_add', array( __CLASS__, 'handle_add' ) );
@@ -55,6 +56,22 @@ final class TAKRG_Admin {
 	 */
 	public static function menu() {
 		add_submenu_page( 'woocommerce', __( 'Refusal Guard', 'takeed-refusal-guard' ), __( 'Refusal Guard', 'takeed-refusal-guard' ), self::CAP, self::SLUG, array( __CLASS__, 'render' ) );
+	}
+
+	/**
+	 * Small layout rules for the settings screen: the forms wrap on narrow screens and the wide tables
+	 * scroll inside their box instead of pushing the whole page sideways.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public static function assets( $hook ) {
+		if ( 'woocommerce_page_' . self::SLUG !== $hook ) {
+			return;
+		}
+		wp_add_inline_style(
+			'common',
+			'.takrg-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.takrg-inline input.regular-text{max-width:100%}.takrg-scroll{max-width:100%;overflow-x:auto}.takrg-scroll table{min-width:520px}'
+		);
 	}
 
 	/**
@@ -584,7 +601,7 @@ final class TAKRG_Admin {
 			<form method="post" action="<?php echo esc_url( $post_url ); ?>">
 				<input type="hidden" name="action" value="takrg_add" />
 				<?php wp_nonce_field( 'takrg_add' ); ?>
-				<p>
+				<p class="takrg-inline">
 					<label for="takrg_phone"><?php esc_html_e( 'Phone', 'takeed-refusal-guard' ); ?></label>
 					<input type="text" id="takrg_phone" name="takrg_phone" class="regular-text" dir="ltr" />
 					<select name="takrg_country" aria-label="<?php esc_attr_e( 'Country', 'takeed-refusal-guard' ); ?>"><?php self::country_options( (string) $s['default_country'] ); ?></select>
@@ -598,7 +615,7 @@ final class TAKRG_Admin {
 			<form method="post" action="<?php echo esc_url( $post_url ); ?>">
 				<input type="hidden" name="action" value="takrg_remove" />
 				<?php wp_nonce_field( 'takrg_remove' ); ?>
-				<p>
+				<p class="takrg-inline">
 					<label for="takrg_rphone"><?php esc_html_e( 'Phone', 'takeed-refusal-guard' ); ?></label>
 					<input type="text" id="takrg_rphone" name="takrg_phone" class="regular-text" dir="ltr" />
 					<select name="takrg_country" aria-label="<?php esc_attr_e( 'Country', 'takeed-refusal-guard' ); ?>"><?php self::country_options( (string) $s['default_country'] ); ?></select>
@@ -613,7 +630,7 @@ final class TAKRG_Admin {
 			<form method="post" action="<?php echo esc_url( $post_url ); ?>">
 				<input type="hidden" name="action" value="takrg_rule_add" />
 				<?php wp_nonce_field( 'takrg_rule_add' ); ?>
-				<p>
+				<p class="takrg-inline">
 					<select name="takrg_type" aria-label="<?php esc_attr_e( 'List', 'takeed-refusal-guard' ); ?>">
 						<option value="allow"><?php esc_html_e( 'Allow', 'takeed-refusal-guard' ); ?></option>
 						<option value="block"><?php esc_html_e( 'Block', 'takeed-refusal-guard' ); ?></option>
@@ -625,7 +642,7 @@ final class TAKRG_Admin {
 			</form>
 			<?php $rules = TAKRG_Rules::all( 100 ); ?>
 			<?php if ( $rules ) : ?>
-				<table class="widefat striped">
+				<div class="takrg-scroll"><table class="widefat striped">
 					<thead><tr>
 						<th><?php esc_html_e( 'List', 'takeed-refusal-guard' ); ?></th>
 						<th><?php esc_html_e( 'Value', 'takeed-refusal-guard' ); ?></th>
@@ -649,7 +666,7 @@ final class TAKRG_Admin {
 						</tr>
 					<?php endforeach; ?>
 					</tbody>
-				</table>
+				</table></div>
 			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'Count refusals from existing orders', 'takeed-refusal-guard' ); ?></h2>
@@ -685,7 +702,7 @@ final class TAKRG_Admin {
 				echo esc_html( sprintf( __( 'Stored refusals (%d)', 'takeed-refusal-guard' ), $total ) );
 				?>
 			</h2>
-			<table class="widefat striped">
+			<div class="takrg-scroll"><table class="widefat striped">
 				<thead><tr>
 					<th><?php esc_html_e( 'Phone', 'takeed-refusal-guard' ); ?></th>
 					<th><?php esc_html_e( 'E-mail', 'takeed-refusal-guard' ); ?></th>
@@ -716,7 +733,7 @@ final class TAKRG_Admin {
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 			<?php
 			$pages = (int) ceil( $total / $per_page );
 			if ( $pages > 1 ) {
@@ -735,7 +752,7 @@ final class TAKRG_Admin {
 
 			<h2><?php esc_html_e( 'Activity log', 'takeed-refusal-guard' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'The last events. Customers are masked. In test mode, "Would apply" is what Live mode would have done.', 'takeed-refusal-guard' ); ?></p>
-			<table class="widefat striped">
+			<div class="takrg-scroll"><table class="widefat striped">
 				<thead><tr>
 					<th><?php esc_html_e( 'Date (UTC)', 'takeed-refusal-guard' ); ?></th>
 					<th><?php esc_html_e( 'Event', 'takeed-refusal-guard' ); ?></th>
@@ -762,7 +779,7 @@ final class TAKRG_Admin {
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 		</div>
 		<?php
 	}

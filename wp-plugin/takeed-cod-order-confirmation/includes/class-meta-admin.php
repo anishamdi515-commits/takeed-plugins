@@ -482,7 +482,7 @@ class Meta_Admin {
 			</table>
 
 			<h2><?php esc_html_e( 'Last 200 events', 'takeed-cod-order-confirmation' ); ?></h2>
-			<table class="widefat striped">
+			<div style="overflow-x:auto"><table class="widefat striped">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Time', 'takeed-cod-order-confirmation' ); ?></th>
@@ -507,7 +507,7 @@ class Meta_Admin {
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 
 			<h2><?php esc_html_e( 'Deduplicating with your browser Pixel', 'takeed-cod-order-confirmation' ); ?></h2>
 			<p><?php esc_html_e( 'If your Pixel also fires a Lead when an order is placed, give it the same event ID as the server Lead so Meta counts it once: eventID: window.codcwMetaEventId (set on the checkout and thank-you pages), or the filter codcw_meta_lead_event_id. The Purchase never shares an ID with the browser, on purpose.', 'takeed-cod-order-confirmation' ); ?></p>
