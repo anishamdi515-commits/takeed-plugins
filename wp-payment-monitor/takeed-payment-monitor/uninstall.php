@@ -30,7 +30,7 @@ function takpm_uninstall_site() {
 	}
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange -- uninstall removes the plugin's own table.
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'takpm_findings' ) );
-	foreach ( array( 'takpm_settings', 'takpm_db_version', 'takpm_scan', 'takpm_scan_interval', 'takpm_digest_last' ) as $takpm_option ) {
+	foreach ( array( 'takpm_settings', 'takpm_db_version', 'takpm_scan', 'takpm_scan_interval', 'takpm_digest_last', 'takpm_alert_log' ) as $takpm_option ) {
 		delete_option( $takpm_option );
 	}
 }

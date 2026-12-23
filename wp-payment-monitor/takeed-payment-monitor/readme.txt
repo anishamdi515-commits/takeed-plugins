@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ A read-only inbox of orders where the money and the order status disagree, on an
 * Filters by gateway, by check and by status (open, snoozed, dismissed, resolved).
 * **Dismiss**, **Snooze 7 days**, **Mark resolved** on each finding, and **Reopen**.
 * A finding is never listed twice. It closes by itself when the order is fixed. If the same problem comes back, it is listed again.
+* Optional **instant alert**: one email as soon as a finding reaches an amount you set (off by default, at most 5 an hour).
 * **Export CSV** of the findings that match the filters on screen (Excel and Arabic safe: UTF-8, formulas neutralised). The file is built on your server and downloaded by you; nothing is sent anywhere.
 * Optional **daily email** with the open findings, to an address you choose (off by default).
 * A **Scan now** button, and a scan every 15 minutes in the background (WooCommerce's Action Scheduler), 200 orders at a time, so it is light even on big stores. A scan that is interrupted continues where it stopped.
@@ -122,11 +123,14 @@ The plugin stores in your WordPress database: its settings, and a table of findi
 
 The CSV export is created on demand for the user who clicks the button and goes only to that browser; the plugin keeps no copy.
 
-The optional daily email contains order numbers, gateways, amounts and links to the order screens. It is sent through your site's mail setup to the address you enter in the settings, and is off by default.
+The optional instant alert and the daily email contain order numbers, gateways, amounts and links to the order screens. It is sent through your site's mail setup to the address you enter in the settings, and is off by default.
 
 Deleting the plugin removes its table, its settings and its scheduled actions. Orders are not touched.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: an optional instant email (Settings > Instant alert) when a new finding, or one that came back, is at least the amount you choose (default 500). One plain-text email through your site mail, at most 5 an hour; the daily email still lists everything. Off by default; read-only.
 
 = 1.2.0 =
 * New: an "Export CSV" button in the inbox downloads the findings that match the current filters (order, gateway, amount, currency, check, reason, status, dates). UTF-8 with a mark so Excel reads Arabic; cells that start with = + - or @ are neutralised against spreadsheet formula injection; up to 50,000 rows. Needs the same capability as the inbox and a nonce. Read-only.
@@ -139,6 +143,9 @@ Deleting the plugin removes its table, its settings and its scheduled actions. O
 * First release: five read-only checks (paid but not processed, cancelled but charged, duplicate transaction ID, pending order about to be cancelled, gateway silence), the inbox with filters, Dismiss, Snooze and Mark resolved, a scan every 15 minutes in batches of 200, an optional daily email, HPOS and checkout blocks.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Optional instant email for a large amount at risk. Off by default. Nothing changes in your orders.
 
 = 1.2.0 =
 New Export CSV button in the inbox. Nothing changes in your orders.

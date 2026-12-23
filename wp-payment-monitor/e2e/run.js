@@ -397,6 +397,46 @@ async function runStorage(hpos) {
       assert.match(mails[0].message, new RegExp(`#${G}\\b`), 'lists the cancelled order');
       assert.doesNotMatch(mails[0].message, /Client|2000000|\+216|@example/i, 'no customer data in the email');
     });
+    // ---------------------------------------------------------------- 9b. instant alert (1.3.0)
+    await check(`[${tag}] instant alert: off by default; needs a valid address; one email for a finding at or above the amount, none below; at most 5 an hour; no customer data`, async () => {
+      await submitSettings({ ...defaults });
+      let s = await call('POST', '/settings', {});
+      assert.equal(s.alert_enabled, 0, 'the alert is off by default');
+      await call('POST', '/mail-reset');
+      await make({ count: 1, status: 'on-hold', created_min: 120, txn: 'ch_ALERTOFF{i}', total: '1000' });
+      await scan();
+      const mine = async () => (await call('GET', '/mail')).filter((m) => /Payment Monitor/.test(m.subject));
+      const offMail = await mine();
+      assert.deepEqual(offMail.map((m) => m.subject), [], 'nothing sent while the alert is off');
+
+      await submitSettings({ ...defaults, takpm_alert_enabled: '1', takpm_alert_email: 'not-an-email', takpm_alert_amount: '500' });
+      s = await call('POST', '/settings', {});
+      assert.equal(s.alert_enabled, 0, 'no valid address: the alert stays off');
+
+      await submitSettings({ ...defaults, takpm_alert_enabled: '1', takpm_alert_email: 'owner@example.com', takpm_alert_amount: '500' });
+      s = await call('POST', '/settings', {});
+      assert.deepEqual([s.alert_enabled, s.alert_email, s.alert_amount], [1, 'owner@example.com', 500]);
+      await call('POST', '/mail-reset');
+      const [big] = await make({ count: 1, status: 'on-hold', created_min: 120, txn: 'ch_ALERTBIG{i}', total: '1000' });
+      const [small] = await make({ count: 1, status: 'on-hold', created_min: 120, txn: 'ch_ALERTSML{i}', total: '100' });
+      await scan();
+      let mails = await mine();
+      assert.equal(mails.length, 1, JSON.stringify(mails.map((m) => m.subject)));
+      assert.equal(mails[0].to, 'owner@example.com');
+      assert.match(mails[0].subject, new RegExp(`#${big}\\b`));
+      assert.match(mails[0].subject, /1,?000\.00/);
+      assert.doesNotMatch(mails.map((m) => m.subject + m.message).join(' '), new RegExp(`#${small}\\b`), 'the small finding sends nothing');
+      assert.match(mails[0].message, /Nothing was changed/);
+      assert.doesNotMatch(mails[0].message, /Client|2000000|\+216|@example/i, 'no customer data in the email');
+
+      await scan();
+      assert.equal((await mine()).length, 1, 'a second scan finds nothing new and sends nothing');
+
+      await make({ count: 8, status: 'on-hold', created_min: 120, txn: 'ch_ALERTMANY{i}', total: '900' });
+      await scan();
+      mails = await mine();
+      assert.equal(mails.length, 5, `at most 5 emails an hour, got ${mails.length}`);
+    });
     await check(`[${tag}] the digest is scheduled for 08:00 in the site time zone (Africa/Tunis and Asia/Tokyo) and only while it is on`, async () => {
       for (const [tz, offset] of [['Africa/Tunis', 3600], ['Asia/Tokyo', 32400]]) {
         await call('POST', '/timezone', { tz });

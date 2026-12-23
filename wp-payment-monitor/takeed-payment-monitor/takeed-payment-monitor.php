@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Takeed Payment Monitor for WooCommerce
  * Description:       A read-only inbox of WooCommerce orders where the money and the order status disagree, on any payment gateway. It only alerts: it never changes an order, a status, stock or a refund.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TAKPM_VERSION', '1.2.0' );
+define( 'TAKPM_VERSION', '1.3.0' );
 define( 'TAKPM_FILE', __FILE__ );
 define( 'TAKPM_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -35,6 +35,7 @@ require_once TAKPM_DIR . 'includes/class-takpm-scanner.php';
 require_once TAKPM_DIR . 'includes/class-takpm-scheduler.php';
 require_once TAKPM_DIR . 'includes/class-takpm-digest.php';
 require_once TAKPM_DIR . 'includes/class-takpm-export.php';
+require_once TAKPM_DIR . 'includes/class-takpm-alert.php';
 require_once TAKPM_DIR . 'includes/class-takpm-admin.php';
 require_once TAKPM_DIR . 'includes/class-takpm-plugin.php';
 
