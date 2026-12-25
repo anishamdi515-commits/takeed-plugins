@@ -9,381 +9,381 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: takeed-refusal-guard\n"
 
-#: includes/class-takrg-admin.php:57 includes/class-takrg-admin.php:499
+#: includes/class-takrg-admin.php:58 includes/class-takrg-admin.php:516
 msgid "Refusal Guard"
 msgstr ""
 
-#: includes/class-takrg-admin.php:86 includes/class-takrg-admin.php:90
+#: includes/class-takrg-admin.php:103 includes/class-takrg-admin.php:107
 msgid "COD risk"
 msgstr ""
 
-#: includes/class-takrg-admin.php:133
+#: includes/class-takrg-admin.php:150
 msgid "No refusals"
 msgstr ""
 
-#: includes/class-takrg-admin.php:144 includes/class-takrg-admin.php:478
+#: includes/class-takrg-admin.php:161 includes/class-takrg-admin.php:495
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-takrg-admin.php:407
+#: includes/class-takrg-admin.php:424
 msgid "Takeed Refusal Guard switched itself to \"tag only\"."
 msgstr ""
 
-#: includes/class-takrg-admin.php:408
+#: includes/class-takrg-admin.php:425
 msgid "More than half of the recent checkout attempts were restricted, so the plugin stopped restricting Cash on Delivery to protect your sales."
 msgstr ""
 
-#: includes/class-takrg-admin.php:409
+#: includes/class-takrg-admin.php:426
 msgid "Review and turn it back on"
 msgstr ""
 
-#: includes/class-takrg-admin.php:423
+#: includes/class-takrg-admin.php:440
 msgid "%d record added."
 msgid_plural "%d records added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takrg-admin.php:426
+#: includes/class-takrg-admin.php:443
 msgid "%d record removed."
 msgid_plural "%d records removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takrg-admin.php:429
+#: includes/class-takrg-admin.php:446
 msgid "%d record imported."
 msgid_plural "%d records imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takrg-admin.php:431
+#: includes/class-takrg-admin.php:448
 msgid "Rule added."
 msgstr ""
 
-#: includes/class-takrg-admin.php:433
+#: includes/class-takrg-admin.php:450
 msgid "Enter an e-mail address, a phone number, or a pattern such as *@example.com or +21620* (not already in the list)."
 msgstr ""
 
-#: includes/class-takrg-admin.php:435
+#: includes/class-takrg-admin.php:452
 msgid "Protection turned back on."
 msgstr ""
 
-#: includes/class-takrg-admin.php:438
+#: includes/class-takrg-admin.php:455
 msgid "Scan finished: %d record added."
 msgid_plural "Scan finished: %d records added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takrg-admin.php:441
+#: includes/class-takrg-admin.php:458
 msgid "%d record added. More orders remain: press \"Continue scan\"."
 msgid_plural "%d records added. More orders remain: press \"Continue scan\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takrg-admin.php:443
+#: includes/class-takrg-admin.php:460
 msgid "Enter a valid phone number or e-mail address."
 msgstr ""
 
-#: includes/class-takrg-admin.php:445
+#: includes/class-takrg-admin.php:462
 msgid "Choose a .csv file of 1 MB or less."
 msgstr ""
 
-#: includes/class-takrg-admin.php:457
+#: includes/class-takrg-admin.php:474
 msgid "Tunisia (+216)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:458
+#: includes/class-takrg-admin.php:475
 msgid "Morocco (+212)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:459
+#: includes/class-takrg-admin.php:476
 msgid "Algeria (+213)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:460
+#: includes/class-takrg-admin.php:477
 msgid "Egypt (+20)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:461
+#: includes/class-takrg-admin.php:478
 msgid "Saudi Arabia (+966)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:462
+#: includes/class-takrg-admin.php:479
 msgid "United Arab Emirates (+971)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:463
+#: includes/class-takrg-admin.php:480
 msgid "Kuwait (+965)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:464
+#: includes/class-takrg-admin.php:481
 msgid "Qatar (+974)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:465
+#: includes/class-takrg-admin.php:482
 msgid "Oman (+968)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:466
+#: includes/class-takrg-admin.php:483
 msgid "Bahrain (+973)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:493
+#: includes/class-takrg-admin.php:510
 msgid "Tag only (default)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:493
+#: includes/class-takrg-admin.php:510
 msgid "Adds an order note and the meta \"_takrg_risk\". Nothing is blocked."
 msgstr ""
 
-#: includes/class-takrg-admin.php:494
+#: includes/class-takrg-admin.php:511
 msgid "Hide Cash on Delivery"
 msgstr ""
 
-#: includes/class-takrg-admin.php:494
+#: includes/class-takrg-admin.php:511
 msgid "Cash on Delivery is not offered to this customer; other payment methods stay available."
 msgstr ""
 
-#: includes/class-takrg-admin.php:495
+#: includes/class-takrg-admin.php:512
 msgid "Show a notice"
 msgstr ""
 
-#: includes/class-takrg-admin.php:495
+#: includes/class-takrg-admin.php:512
 msgid "Shows a neutral message asking the customer to choose another payment method, and refuses Cash on Delivery on submit."
 msgstr ""
 
-#: includes/class-takrg-admin.php:506
+#: includes/class-takrg-admin.php:523
 msgid "The safety breaker switched the plugin to \"tag only\"."
 msgstr ""
 
-#: includes/class-takrg-admin.php:507
+#: includes/class-takrg-admin.php:524
 msgid "More than half of the checkout attempts in an hour were restricted. Check the activity log below, then turn the protection back on."
 msgstr ""
 
-#: includes/class-takrg-admin.php:511
+#: includes/class-takrg-admin.php:528
 msgid "Turn protection back on"
 msgstr ""
 
-#: includes/class-takrg-admin.php:516
+#: includes/class-takrg-admin.php:533
 msgid "Test mode is on."
 msgstr ""
 
-#: includes/class-takrg-admin.php:517
+#: includes/class-takrg-admin.php:534
 msgid "Nothing is hidden or refused: orders are only tagged, and the activity log below shows what the plugin would have done. When the log looks right, switch to Live."
 msgstr ""
 
-#: includes/class-takrg-admin.php:524
+#: includes/class-takrg-admin.php:541
 msgid "Mode"
 msgstr ""
 
-#: includes/class-takrg-admin.php:527
+#: includes/class-takrg-admin.php:544
 msgid "Test mode (default)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:528
+#: includes/class-takrg-admin.php:545
 msgid "Only tags orders and writes what it would have done to the activity log."
 msgstr ""
 
-#: includes/class-takrg-admin.php:529
+#: includes/class-takrg-admin.php:546
 msgid "Live"
 msgstr ""
 
-#: includes/class-takrg-admin.php:530
+#: includes/class-takrg-admin.php:547
 msgid "Applies the action below. A safety breaker returns to \"tag only\" if more than 50% of the checkout attempts in an hour (at least 5) are restricted."
 msgstr ""
 
-#: includes/class-takrg-admin.php:535
+#: includes/class-takrg-admin.php:552
 msgid "Refusals before acting"
 msgstr ""
 
-#: includes/class-takrg-admin.php:538
+#: includes/class-takrg-admin.php:555
 msgid "A customer (same phone number or same e-mail) with at least this many refusals is treated as a risk."
 msgstr ""
 
-#: includes/class-takrg-admin.php:542
+#: includes/class-takrg-admin.php:559
 msgid "Action at checkout"
 msgstr ""
 
-#: includes/class-takrg-admin.php:553
+#: includes/class-takrg-admin.php:570
 msgid "Statuses that count as a refusal"
 msgstr ""
 
-#: includes/class-takrg-admin.php:561
+#: includes/class-takrg-admin.php:578
 msgid "Default: only \"Refused at delivery\". Be careful with statuses such as Cancelled: customers cancel for many reasons."
 msgstr ""
 
-#: includes/class-takrg-admin.php:565
+#: includes/class-takrg-admin.php:582
 msgid "Default country"
 msgstr ""
 
-#: includes/class-takrg-admin.php:568
+#: includes/class-takrg-admin.php:585
 msgid "Used to read phone numbers typed without a country code."
 msgstr ""
 
-#: includes/class-takrg-admin.php:572
+#: includes/class-takrg-admin.php:589
 msgid "Forget refusals after (months)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:575
+#: includes/class-takrg-admin.php:592
 msgid "0 keeps them until you delete them. Older records and log entries are removed once a day."
 msgstr ""
 
-#: includes/class-takrg-admin.php:583
+#: includes/class-takrg-admin.php:600
 msgid "Add or remove a number"
 msgstr ""
 
-#: includes/class-takrg-admin.php:588 includes/class-takrg-admin.php:602 includes/class-takrg-admin.php:690 includes/class-takrg-privacy.php:93
+#: includes/class-takrg-admin.php:605 includes/class-takrg-admin.php:619 includes/class-takrg-admin.php:707 includes/class-takrg-privacy.php:93
 msgid "Phone"
 msgstr ""
 
-#: includes/class-takrg-admin.php:590 includes/class-takrg-admin.php:604 includes/class-takrg-admin.php:622
+#: includes/class-takrg-admin.php:607 includes/class-takrg-admin.php:621 includes/class-takrg-admin.php:639
 msgid "Country"
 msgstr ""
 
-#: includes/class-takrg-admin.php:591 includes/class-takrg-admin.php:605 includes/class-takrg-admin.php:691 includes/class-takrg-privacy.php:97
+#: includes/class-takrg-admin.php:608 includes/class-takrg-admin.php:622 includes/class-takrg-admin.php:708 includes/class-takrg-privacy.php:97
 msgid "E-mail"
 msgstr ""
 
-#: includes/class-takrg-admin.php:593 includes/class-takrg-admin.php:744
+#: includes/class-takrg-admin.php:610 includes/class-takrg-admin.php:761
 msgid "Refusals"
 msgstr ""
 
-#: includes/class-takrg-admin.php:595
+#: includes/class-takrg-admin.php:612
 msgid "Add"
 msgstr ""
 
-#: includes/class-takrg-admin.php:607
+#: includes/class-takrg-admin.php:624
 msgid "Remove all records of this number or e-mail"
 msgstr ""
 
-#: includes/class-takrg-admin.php:611
+#: includes/class-takrg-admin.php:628
 msgid "Allow-list and block-list"
 msgstr ""
 
-#: includes/class-takrg-admin.php:612
+#: includes/class-takrg-admin.php:629
 msgid "Allow: never act on this customer, whatever the refusals. Block: always treat this customer as having reached the threshold. Use an e-mail, a phone number, or a pattern with * such as *@example.com or +21620*."
 msgstr ""
 
-#: includes/class-takrg-admin.php:617 includes/class-takrg-admin.php:630 includes/class-takrg-privacy.php:120
+#: includes/class-takrg-admin.php:634 includes/class-takrg-admin.php:647 includes/class-takrg-privacy.php:120
 msgid "List"
 msgstr ""
 
-#: includes/class-takrg-admin.php:618 includes/class-takrg-admin.php:638
+#: includes/class-takrg-admin.php:635 includes/class-takrg-admin.php:655
 msgid "Allow"
 msgstr ""
 
-#: includes/class-takrg-admin.php:619 includes/class-takrg-admin.php:638
+#: includes/class-takrg-admin.php:636 includes/class-takrg-admin.php:655
 msgid "Block"
 msgstr ""
 
-#: includes/class-takrg-admin.php:621 includes/class-takrg-admin.php:631 includes/class-takrg-privacy.php:124
+#: includes/class-takrg-admin.php:638 includes/class-takrg-admin.php:648 includes/class-takrg-privacy.php:124
 msgid "Value"
 msgstr ""
 
-#: includes/class-takrg-admin.php:623
+#: includes/class-takrg-admin.php:640
 msgid "Add rule"
 msgstr ""
 
-#: includes/class-takrg-admin.php:632 includes/class-takrg-admin.php:694 includes/class-takrg-admin.php:740 includes/class-takrg-privacy.php:105 includes/class-takrg-privacy.php:128
+#: includes/class-takrg-admin.php:649 includes/class-takrg-admin.php:711 includes/class-takrg-admin.php:757 includes/class-takrg-privacy.php:105 includes/class-takrg-privacy.php:128
 msgid "Date (UTC)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:646 includes/class-takrg-admin.php:713
+#: includes/class-takrg-admin.php:663 includes/class-takrg-admin.php:730
 msgid "Delete"
 msgstr ""
 
-#: includes/class-takrg-admin.php:655
+#: includes/class-takrg-admin.php:672
 msgid "Count refusals from existing orders"
 msgstr ""
 
-#: includes/class-takrg-admin.php:661
+#: includes/class-takrg-admin.php:678
 msgid "Continue scan"
 msgstr ""
 
-#: includes/class-takrg-admin.php:661
+#: includes/class-takrg-admin.php:678
 msgid "Scan existing orders"
 msgstr ""
 
-#: includes/class-takrg-admin.php:663
+#: includes/class-takrg-admin.php:680
 msgid "Adds a record for every order that is already in a counted status. Orders that already have a record are skipped, so it is safe to repeat."
 msgstr ""
 
-#: includes/class-takrg-admin.php:666
+#: includes/class-takrg-admin.php:683
 msgid "Import and export"
 msgstr ""
 
-#: includes/class-takrg-admin.php:672
+#: includes/class-takrg-admin.php:689
 msgid "Import CSV"
 msgstr ""
 
-#: includes/class-takrg-admin.php:674
+#: includes/class-takrg-admin.php:691
 msgid "One row per refusal: phone,email (a header row is optional). Numbers without a country code use the default country."
 msgstr ""
 
-#: includes/class-takrg-admin.php:679
+#: includes/class-takrg-admin.php:696
 msgid "Export CSV"
 msgstr ""
 
-#: includes/class-takrg-admin.php:685
+#: includes/class-takrg-admin.php:702
 msgid "Stored refusals (%d)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:692 includes/class-takrg-admin.php:745 includes/class-takrg-privacy.php:101
+#: includes/class-takrg-admin.php:709 includes/class-takrg-admin.php:762 includes/class-takrg-privacy.php:101
 msgid "Order"
 msgstr ""
 
-#: includes/class-takrg-admin.php:693
+#: includes/class-takrg-admin.php:710
 msgid "Source"
 msgstr ""
 
-#: includes/class-takrg-admin.php:699
+#: includes/class-takrg-admin.php:716
 msgid "No refusals recorded yet."
 msgstr ""
 
-#: includes/class-takrg-admin.php:736
+#: includes/class-takrg-admin.php:753
 msgid "Activity log"
 msgstr ""
 
-#: includes/class-takrg-admin.php:737
+#: includes/class-takrg-admin.php:754
 msgid "The last events. Customers are masked. In test mode, \"Would apply\" is what Live mode would have done."
 msgstr ""
 
-#: includes/class-takrg-admin.php:741
+#: includes/class-takrg-admin.php:758
 msgid "Event"
 msgstr ""
 
-#: includes/class-takrg-admin.php:742
+#: includes/class-takrg-admin.php:759
 msgid "Action"
 msgstr ""
 
-#: includes/class-takrg-admin.php:743
+#: includes/class-takrg-admin.php:760
 msgid "Customer"
 msgstr ""
 
-#: includes/class-takrg-admin.php:746
+#: includes/class-takrg-admin.php:763
 msgid "Details"
 msgstr ""
 
-#: includes/class-takrg-admin.php:751
+#: includes/class-takrg-admin.php:768
 msgid "Nothing yet."
 msgstr ""
 
-#: includes/class-takrg-admin.php:778
+#: includes/class-takrg-admin.php:795
 msgid "Order tagged"
 msgstr ""
 
-#: includes/class-takrg-admin.php:779
+#: includes/class-takrg-admin.php:796
 msgid "Would apply (test mode)"
 msgstr ""
 
-#: includes/class-takrg-admin.php:780
+#: includes/class-takrg-admin.php:797
 msgid "Applied"
 msgstr ""
 
-#: includes/class-takrg-admin.php:781
+#: includes/class-takrg-admin.php:798
 msgid "Safety breaker"
 msgstr ""
 
-#: includes/class-takrg-admin.php:782
+#: includes/class-takrg-admin.php:799
 msgid "Error (order allowed)"
 msgstr ""
 
