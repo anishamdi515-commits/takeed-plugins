@@ -46,6 +46,10 @@ A read-only inbox of orders where the money and the order status disagree, on an
 * Free and complete. Access is limited to users who can manage WooCommerce.
 * Hooks for developers (see the FAQ): a separate add-on can add checks, alerts and other scan intervals.
 
+**Optional paid add-on**
+
+This plugin is complete and nothing in it is locked. If you take payments with Stripe or PayPal, a separate paid add-on, [Takeed Payment Monitor Pro](https://anishamdi.gumroad.com/l/qxemc), can also ask the gateway itself whether an order was really paid. See the FAQ below.
+
 == Installation ==
 
 1. Install and activate WooCommerce, then this plugin.
@@ -93,6 +97,18 @@ WooCommerce has no partial payment of its own, so the whole total counts as paid
 = What do the buttons do? =
 
 **Dismiss** hides the finding while the problem lasts. **Snooze 7 days** hides it for a week, then lists it again if the problem is still there. **Mark resolved** closes it; it opens again if what is wrong changes. All three change only the plugin's list, never an order.
+
+= Is there a paid add-on, and what does it do? =
+
+Yes, an optional one: Takeed Payment Monitor Pro, $59 per year for one site, sold on Gumroad and not hosted on WordPress.org. You do not need it to use this plugin.
+
+For Stripe and PayPal orders that have a transaction ID, it:
+
+* asks the gateway for the real state of the payment, and lists orders that are paid there but not in WooCommerce, orders that are paid in WooCommerce but not there, and full refunds missing from the order;
+* can mark one order as paid after you confirm, only if the gateway shows the exact amount paid at that moment (off by default, one order at a time);
+* can send alerts to Slack.
+
+Unlike this plugin, the add-on contacts outside services: Stripe, PayPal and Slack if you set them up, and Gumroad to check the licence. Details are on the [add-on page](https://anishamdi.gumroad.com/l/qxemc).
 
 = For developers: which hooks are there? =
 
