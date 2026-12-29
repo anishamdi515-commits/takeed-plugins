@@ -546,7 +546,12 @@ async function runStorage(hpos) {
 
     // ---------------------------------------------------------------- 13. uninstall
     await check(`[${tag}] uninstall removes only its own table, options and scheduled actions; orders are untouched`, async () => {
+      assert.equal((await call('POST', '/deactivate')).active, false, 'plugin deactivated');
+      // A request that started while the plugin was active (Action Scheduler's async runner) still writes the scan
+      // interval when it boots. On a real site it is long over before someone clicks Delete.
+      await new Promise((r) => setTimeout(r, 3000));
       const out = await call('POST', '/uninstall');
+      assert.equal(out.loaded, false, 'uninstall.php runs without the plugin loaded');
       assert.equal(out.table_exists, false, 'findings table dropped');
       assert.deepEqual(out.tables_left, [], 'no takpm_ table left');
       assert.deepEqual(out.options_left.filter((o) => !o.startsWith('takpm_e2e_')), [], 'no takpm_* option left');

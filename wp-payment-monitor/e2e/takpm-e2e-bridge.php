@@ -458,21 +458,30 @@ add_action(
 			}
 		);
 
-		// Deactivate + delete the plugin the way WordPress does: run its uninstall.php.
+		// Deactivate, then delete, in two requests like the Plugins screen: uninstall.php runs with the plugin not loaded.
+		$route(
+			'/deactivate',
+			'POST',
+			function () {
+				require_once ABSPATH . 'wp-admin/includes/plugin.php';
+				deactivate_plugins( 'takeed-payment-monitor/takeed-payment-monitor.php' );
+				return array( 'active' => is_plugin_active( 'takeed-payment-monitor/takeed-payment-monitor.php' ) );
+			}
+		);
 		$route(
 			'/uninstall',
 			'POST',
 			function () {
 				global $wpdb;
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 				$before = takpm_e2e_snapshot();
-				deactivate_plugins( 'takeed-payment-monitor/takeed-payment-monitor.php' );
+				$loaded = class_exists( 'Takpm_Plugin', false );
 				define( 'WP_UNINSTALL_PLUGIN', 'takeed-payment-monitor/takeed-payment-monitor.php' );
 				include WP_PLUGIN_DIR . '/takeed-payment-monitor/uninstall.php';
 				$left    = $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM ' . $wpdb->options . ' WHERE option_name LIKE %s', $wpdb->esc_like( 'takpm_' ) . '%' ) );
 				$actions = as_get_scheduled_actions( array( 'group' => 'takpm', 'status' => ActionScheduler_Store::STATUS_PENDING, 'per_page' => 50 ), 'ids' );
 				$tables  = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'takpm_' ) . '%' ) );
 				return array(
+					'loaded'           => $loaded,
 					'table_exists'     => (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'takpm_findings' ) ),
 					'tables_left'      => $tables,
 					'options_left'     => $left,
