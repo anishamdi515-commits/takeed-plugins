@@ -506,6 +506,11 @@ final class Takpm_Admin {
 		printf( '<label><input type="checkbox" name="takpm_digest_enabled" value="1"%s /> %s</label><br />', checked( (bool) $s['digest_enabled'], true, false ), esc_html__( 'Email the open findings once a day (around 8:00, only when there are some).', 'takeed-payment-monitor' ) );
 		printf( '<input type="email" dir="ltr" class="regular-text" name="takpm_digest_email" value="%s" placeholder="name@example.com" />', esc_attr( $s['digest_email'] ) );
 		echo '<p class="description">' . esc_html__( 'Sent with your site mail (wp_mail). Off by default.', 'takeed-payment-monitor' ) . '</p></td></tr></tbody></table>';
+		echo '<h2>' . esc_html__( 'Instant alert', 'takeed-payment-monitor' ) . '</h2><table class="form-table" role="presentation"><tbody><tr><th scope="row">' . esc_html__( 'Email at once for a large amount', 'takeed-payment-monitor' ) . '</th><td>';
+		printf( '<label><input type="checkbox" name="takpm_alert_enabled" value="1"%s /> %s</label><br />', checked( (bool) $s['alert_enabled'], true, false ), esc_html__( 'Send one email as soon as a new finding is at least this amount:', 'takeed-payment-monitor' ) );
+		printf( '<input type="number" dir="ltr" class="small-text" min="0" step="any" name="takpm_alert_amount" value="%s" /> ', esc_attr( $s['alert_amount'] ) );
+		printf( '<input type="email" dir="ltr" class="regular-text" name="takpm_alert_email" value="%s" placeholder="name@example.com" />', esc_attr( $s['alert_email'] ) );
+		echo '<p class="description">' . esc_html__( 'The amount is compared as a number, whatever the currency. At most 5 emails an hour; the daily email still lists everything. Sent with your site mail (wp_mail). Off by default.', 'takeed-payment-monitor' ) . '</p></td></tr></tbody></table>';
 		do_action( 'takpm_settings_after_form' );
 		submit_button( __( 'Save settings', 'takeed-payment-monitor' ) );
 		echo '</form>';
@@ -630,6 +635,9 @@ final class Takpm_Admin {
 				'disabled_checks' => array_values( array_diff( Takpm_Checks::core_ids(), $enabled ) ),
 				'digest_enabled'  => ! empty( $_POST['takpm_digest_enabled'] ) ? 1 : 0,
 				'digest_email'    => isset( $_POST['takpm_digest_email'] ) ? sanitize_email( wp_unslash( $_POST['takpm_digest_email'] ) ) : '',
+				'alert_enabled'   => ! empty( $_POST['takpm_alert_enabled'] ) ? 1 : 0,
+				'alert_email'     => isset( $_POST['takpm_alert_email'] ) ? sanitize_email( wp_unslash( $_POST['takpm_alert_email'] ) ) : '',
+				'alert_amount'    => isset( $_POST['takpm_alert_amount'] ) ? sanitize_text_field( wp_unslash( $_POST['takpm_alert_amount'] ) ) : '',
 			)
 		);
 		// phpcs:enable WordPress.Security.NonceVerification.Missing

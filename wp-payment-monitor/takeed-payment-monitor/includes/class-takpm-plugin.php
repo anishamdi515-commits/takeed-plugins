@@ -38,5 +38,6 @@ final class Takpm_Plugin {
 		}
 		Takpm_Scheduler::init();
 		Takpm_Admin::init();
+		Takpm_Alert::init();
 	}
 }

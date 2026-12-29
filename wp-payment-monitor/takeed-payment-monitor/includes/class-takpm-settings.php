@@ -28,6 +28,9 @@ final class Takpm_Settings {
 			'disabled_checks' => array(),
 			'digest_enabled'  => 0,
 			'digest_email'    => '',
+			'alert_enabled'   => 0,
+			'alert_email'     => '',
+			'alert_amount'    => 500,
 		);
 	}
 
@@ -91,6 +94,15 @@ final class Takpm_Settings {
 		// A digest without a valid address cannot be on.
 		if ( '' === $out['digest_email'] ) {
 			$out['digest_enabled'] = 0;
+		}
+
+		$out['alert_enabled'] = empty( $r['alert_enabled'] ) ? 0 : 1;
+		$alert                = is_string( $r['alert_email'] ) ? sanitize_email( $r['alert_email'] ) : '';
+		$out['alert_email']   = is_email( $alert ) ? $alert : '';
+		$out['alert_amount']  = is_numeric( $r['alert_amount'] ) ? (float) max( 0, min( 100000000, (float) $r['alert_amount'] ) ) : (float) $d['alert_amount'];
+		// An instant alert without a valid address cannot be on.
+		if ( '' === $out['alert_email'] ) {
+			$out['alert_enabled'] = 0;
 		}
 		return $out;
 	}

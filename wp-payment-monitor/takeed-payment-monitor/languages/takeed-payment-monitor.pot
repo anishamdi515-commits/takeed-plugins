@@ -245,12 +245,40 @@ msgstr ""
 msgid "Sent with your site mail (wp_mail). Off by default."
 msgstr ""
 
+#: includes/class-takpm-admin.php:509
+msgid "Instant alert"
+msgstr ""
+
+#: includes/class-takpm-admin.php:509
+msgid "Email at once for a large amount"
+msgstr ""
+
 #: includes/class-takpm-admin.php:510
+msgid "Send one email as soon as a new finding is at least this amount:"
+msgstr ""
+
+#: includes/class-takpm-admin.php:513
+msgid "The amount is compared as a number, whatever the currency. At most 5 emails an hour; the daily email still lists everything. Sent with your site mail (wp_mail). Off by default."
+msgstr ""
+
+#: includes/class-takpm-admin.php:515
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-takpm-admin.php:545
+#: includes/class-takpm-admin.php:550
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-takpm-alert.php:73
+msgid "[%1$s] Payment Monitor: %2$s at risk (%3$s)"
+msgstr ""
+
+#: includes/class-takpm-alert.php:84
+msgid "A payment that does not match its order status was just found. Nothing was changed: this plugin only reports."
+msgstr ""
+
+#: includes/class-takpm-alert.php:93 includes/class-takpm-digest.php:97
+msgid "Inbox:"
 msgstr ""
 
 #: includes/class-takpm-checks.php:51
@@ -293,10 +321,6 @@ msgstr ""
 
 #: includes/class-takpm-digest.php:94
 msgid "... and %d more."
-msgstr ""
-
-#: includes/class-takpm-digest.php:97
-msgid "Inbox:"
 msgstr ""
 
 #: includes/class-takpm-export.php:32

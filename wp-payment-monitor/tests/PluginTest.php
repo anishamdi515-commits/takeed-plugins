@@ -52,7 +52,7 @@ final class PluginTest extends Takpm_TestCase {
 			$this->assertStringContainsString( $line, $head );
 		}
 		$this->assertStringNotContainsString( 'Plugin URI', $head, 'WordPress.org rejects a Plugin URI equal to the Author URI' );
-		$this->assertSame( '1.2.0', TAKPM_VERSION );
+		$this->assertSame( '1.3.0', TAKPM_VERSION );
 	}
 
 	public function test_every_text_uses_the_plugin_text_domain_and_the_prefix_is_takpm() {
