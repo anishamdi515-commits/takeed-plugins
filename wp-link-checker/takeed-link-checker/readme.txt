@@ -4,7 +4,7 @@ Tags: broken links, link checker, 404, dead links, seo
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,7 +92,7 @@ The plugin sends HTTP HEAD requests, and GET requests for the first kilobyte whe
 
 Each site that is checked receives your server's IP address and this User-Agent string, in which `https://your-site.example/` is replaced by your own site address:
 
-`Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 TakeedLinkChecker/1.0.0 (+https://your-site.example/)`
+`Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 TakeedLinkChecker/1.1.0 (+https://your-site.example/)`
 
 No data is sent to the plugin author or to any other service. The results are stored only in your site's database.
 
@@ -110,10 +110,16 @@ Its only outgoing traffic is the check of the addresses found in your own conten
 
 == Changelog ==
 
+= 1.1.0 =
+* Elementor: links are found in the page visitors see, and Edit URL and Unlink now change that page itself.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Elementor: links are found in the page visitors see, and Edit URL and Unlink now change that page itself.
 
 = 1.0.0 =
 First release.

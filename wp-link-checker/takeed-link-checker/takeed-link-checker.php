@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Takeed Link Checker
  * Description:       Finds broken links and images on your own server. No account, no credit card, no cloud service, no link limit, and no false alarms.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Anis Hamdi
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TAKELC_VERSION', '1.0.0' );
+define( 'TAKELC_VERSION', '1.1.0' );
 define( 'TAKELC_FILE', __FILE__ );
 define( 'TAKELC_DIR', plugin_dir_path( __FILE__ ) );
 
