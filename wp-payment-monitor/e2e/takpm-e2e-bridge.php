@@ -47,6 +47,10 @@ add_filter(
 	}
 );
 
+// Only /run-scheduler runs the queue: an admin page also starts Action Scheduler's background runner, which could take
+// the queued scan first ("Scan now" then saw ran = 0).
+add_filter( 'action_scheduler_allow_async_request_runner', '__return_false' );
+
 // Nothing is mailed: the message is kept for the digest scenario.
 add_filter(
 	'pre_wp_mail',
