@@ -15,6 +15,7 @@ const SOURCES = {
   wordpress: WP_VERSION === 'latest' ? 'https://wordpress.org/latest.zip' : `https://wordpress.org/wordpress-${WP_VERSION}.zip`,
   sqlite: 'https://downloads.wordpress.org/plugin/sqlite-database-integration.zip',
   woocommerce: 'https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip',
+  elementor: 'https://downloads.wordpress.org/plugin/elementor.latest-stable.zip',
 };
 
 function fetchZip(name) {
@@ -135,7 +136,8 @@ $_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/index.php';
 require __DIR__ . '/index.php';
 `;
 
-async function provision({ pluginDir, port, hpos = false, adminPassword = '', bridgeFile = path.join(__dirname, 'cod-e2e-bridge.php'), bridgeName = 'cod-e2e-bridge.php', log = () => {} }) {
+// extraPlugins: more names of SOURCES to install and activate (for example ['elementor']).
+async function provision({ pluginDir, port, hpos = false, extraPlugins = [], adminPassword = '', bridgeFile = path.join(__dirname, 'cod-e2e-bridge.php'), bridgeName = 'cod-e2e-bridge.php', log = () => {} }) {
   const site = path.join(E2E, '.wp', 'site');
   const baseUrl = `http://127.0.0.1:${port}`;
   const key = crypto.randomBytes(16).toString('hex');
@@ -159,6 +161,11 @@ async function provision({ pluginDir, port, hpos = false, adminPassword = '', br
   log('wp: adding WooCommerce');
   unzip(fetchZip('woocommerce'), plugins);
   activate.push('woocommerce');
+  for (const name of extraPlugins) {
+    log(`wp: adding ${name}`);
+    unzip(fetchZip(name), plugins);
+    activate.push(name);
+  }
   const slug = path.basename(pluginDir);
   fs.symlinkSync(pluginDir, path.join(plugins, slug), 'dir');
   activate.push(slug);

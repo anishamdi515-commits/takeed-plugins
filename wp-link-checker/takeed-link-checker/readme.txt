@@ -23,6 +23,7 @@ Find broken links and images on your own server. No account, no credit card, no 
 **What it does**
 
 * Scans posts, pages and public custom post types you choose (classic editor and block editor), custom-link menu items, and text, custom HTML and block widgets.
+* Pages built with **Elementor**: finds the links of buttons, images, icon lists, text and HTML widgets in the page that visitors really see, and **Edit URL** and **Unlink** change that page itself. No need to open it and save it again in Elementor.
 * Checks with a HEAD request first and a small GET (the first kilobyte only) when the site refuses HEAD, with a browser-like User-Agent that also names the plugin and your site address (see "External requests"). Follows up to 5 redirects and stores the final address.
 * Tabs: **Broken**, **Redirects**, **Blocked by site**, **All**. For each link: where it is used (with an edit link), the anchor text, the status, the last check, and how many days it failed.
 * Actions: **Recheck**, **Edit URL** (changes the address everywhere it is used, safely and with a WordPress revision), **Unlink** (removes the link and keeps the text), **Mark as not broken** (ignore list).
@@ -59,7 +60,7 @@ No work happens on page views. Checks run in the background in small batches (20
 
 = What does "Edit URL" change? =
 
-The address of the link (or image) in the post content, in menu custom links, and in text, HTML and block widgets, everywhere that address is used. Posts are saved through WordPress, so a revision keeps the previous version. If the content cannot be changed safely, nothing is changed and you are told.
+The address of the link (or image) in the post content, in menu custom links, in text, HTML and block widgets, and in Elementor pages, everywhere that address is used. Posts are saved through WordPress, so a revision keeps the previous version. If the content cannot be changed safely, nothing is changed and you are told.
 
 = What does "Unlink" do? =
 
@@ -69,9 +70,17 @@ It removes the link and keeps what was inside it (the text, or an image). Menu i
 
 Use "Mark as not broken", or add a pattern to "Do not check these addresses" in the Settings tab, for example `facebook.com` or `https://example.com/private/*`.
 
-= Does it work with Elementor, ACF or WooCommerce product fields? =
+= Does it work with Elementor? =
 
-Version 1.0 scans the standard post content (classic and block editor), menus and widgets. Page-builder data and custom fields are not scanned yet.
+Yes, while Elementor is active. The plugin reads the page as Elementor stores it: links of buttons, images, headings, icons, lists, containers, background images, and links inside text and HTML widgets. "Edit URL" and "Unlink" change the Elementor page itself, keep a revision (restore it from History in Elementor), and refresh the cached CSS and HTML of that page. Everything else on the page stays as it was.
+
+Not reported, because visitors do not see them or the address is not stored in the page: links of a control that is switched off, addresses filled by a dynamic tag, and widgets whose add-on is not active. Video addresses are not checked. To scan headers, footers and other templates, tick the Elementor templates in the Settings tab.
+
+If the page has unpublished changes in Elementor, or another user has it open, it is not changed and you are told why: publish or discard those changes first.
+
+= Does it work with other page builders, ACF or WooCommerce product fields? =
+
+Not yet. For those it scans the standard post content only (classic and block editor), plus menus and widgets.
 
 = Is it compatible with multisite? =
 

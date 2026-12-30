@@ -9,7 +9,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: takeed-link-checker\n"
 
-#: includes/class-takelc-admin.php:42 includes/class-takelc-admin.php:76 includes/class-takelc-admin.php:422
+#: includes/class-takelc-admin.php:42 includes/class-takelc-admin.php:76 includes/class-takelc-admin.php:442
 msgid "Takeed Link Checker"
 msgstr ""
 
@@ -17,15 +17,15 @@ msgstr ""
 msgid "Broken links"
 msgstr ""
 
-#: includes/class-takelc-admin.php:88 includes/class-takelc-admin.php:343 includes/class-takelc-admin.php:414
+#: includes/class-takelc-admin.php:88 includes/class-takelc-admin.php:362 includes/class-takelc-admin.php:434
 msgid "Broken"
 msgstr ""
 
-#: includes/class-takelc-admin.php:89 includes/class-takelc-admin.php:415
+#: includes/class-takelc-admin.php:89 includes/class-takelc-admin.php:435
 msgid "Redirects"
 msgstr ""
 
-#: includes/class-takelc-admin.php:90 includes/class-takelc-admin.php:347 includes/class-takelc-admin.php:416
+#: includes/class-takelc-admin.php:90 includes/class-takelc-admin.php:366 includes/class-takelc-admin.php:436
 msgid "Blocked by site"
 msgstr ""
 
@@ -33,183 +33,187 @@ msgstr ""
 msgid "Links known: %d"
 msgstr ""
 
-#: includes/class-takelc-admin.php:108 includes/class-takelc-admin.php:403
+#: includes/class-takelc-admin.php:108 includes/class-takelc-admin.php:423
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-takelc-admin.php:313
+#: includes/class-takelc-admin.php:327
 msgid "Link checked again."
 msgstr ""
 
-#: includes/class-takelc-admin.php:315
+#: includes/class-takelc-admin.php:329
 msgid "Marked as not broken. It will not be reported again."
 msgstr ""
 
-#: includes/class-takelc-admin.php:317
+#: includes/class-takelc-admin.php:331
 msgid "The link will be checked again."
 msgstr ""
 
-#: includes/class-takelc-admin.php:321
+#: includes/class-takelc-admin.php:337
 msgid "Changed in %1$d place. %2$d could not be changed."
 msgid_plural "Changed in %1$d places. %2$d could not be changed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takelc-admin.php:324
+#: includes/class-takelc-admin.php:339
+msgid "An Elementor page has unpublished changes or is open in another editor. Publish or discard those changes, then try again."
+msgstr ""
+
+#: includes/class-takelc-admin.php:343
 msgid "Enter a valid address that starts with http://, https:// or /."
 msgstr ""
 
-#: includes/class-takelc-admin.php:326
+#: includes/class-takelc-admin.php:345
 msgid "That link no longer exists."
 msgstr ""
 
-#: includes/class-takelc-admin.php:339
+#: includes/class-takelc-admin.php:358
 msgid "Ignored"
 msgstr ""
 
-#: includes/class-takelc-admin.php:345
+#: includes/class-takelc-admin.php:364
 msgid "Redirect"
 msgstr ""
 
-#: includes/class-takelc-admin.php:349
+#: includes/class-takelc-admin.php:368
 msgid "Failing (not yet confirmed)"
 msgstr ""
 
-#: includes/class-takelc-admin.php:351
+#: includes/class-takelc-admin.php:370
 msgid "OK"
 msgstr ""
 
-#: includes/class-takelc-admin.php:353
+#: includes/class-takelc-admin.php:372
 msgid "Waiting for first check"
 msgstr ""
 
-#: includes/class-takelc-admin.php:417
+#: includes/class-takelc-admin.php:437
 msgid "All"
 msgstr ""
 
-#: includes/class-takelc-admin.php:418
+#: includes/class-takelc-admin.php:438
 msgid "Settings"
 msgstr ""
 
-#: includes/class-takelc-admin.php:454
+#: includes/class-takelc-admin.php:474
 msgid "Links known: %1$d. Waiting for a check: %2$d."
 msgstr ""
 
-#: includes/class-takelc-admin.php:456
+#: includes/class-takelc-admin.php:476
 msgid "Looking for links in your content…"
 msgstr ""
 
-#: includes/class-takelc-admin.php:460
+#: includes/class-takelc-admin.php:480
 msgid "Next batch in about %s."
 msgstr ""
 
-#: includes/class-takelc-admin.php:477
+#: includes/class-takelc-admin.php:497
 msgid "These sites refuse automated visitors (a robot check, a login wall or a rate limit). The link may work for people: open it in your browser to be sure. It is never reported as broken."
 msgstr ""
 
-#: includes/class-takelc-admin.php:480
+#: includes/class-takelc-admin.php:500
 msgid "A link is reported as broken only after it failed on three different days."
 msgstr ""
 
-#: includes/class-takelc-admin.php:485
+#: includes/class-takelc-admin.php:505
 msgid "Link"
 msgstr ""
 
-#: includes/class-takelc-admin.php:486
+#: includes/class-takelc-admin.php:506
 msgid "Status"
 msgstr ""
 
-#: includes/class-takelc-admin.php:487
+#: includes/class-takelc-admin.php:507
 msgid "Found in"
 msgstr ""
 
-#: includes/class-takelc-admin.php:488
+#: includes/class-takelc-admin.php:508
 msgid "Last check"
 msgstr ""
 
-#: includes/class-takelc-admin.php:489
+#: includes/class-takelc-admin.php:509
 msgid "Actions"
 msgstr ""
 
-#: includes/class-takelc-admin.php:496
+#: includes/class-takelc-admin.php:516
 msgid "No links found yet. The first scan runs in the background, a few minutes after activation, and checks a small batch at a time. Come back later: this list fills in by itself."
 msgstr ""
 
-#: includes/class-takelc-admin.php:498
+#: includes/class-takelc-admin.php:518
 msgid "No broken links so far. Links are rechecked every few days, and only a link that failed on three different days is listed here."
 msgstr ""
 
-#: includes/class-takelc-admin.php:500
+#: includes/class-takelc-admin.php:520
 msgid "Nothing here."
 msgstr ""
 
-#: includes/class-takelc-admin.php:528
+#: includes/class-takelc-admin.php:548
 msgid "Failed on %1$d of %2$d days"
 msgstr ""
 
-#: includes/class-takelc-admin.php:543
+#: includes/class-takelc-admin.php:563
 msgid "+%d more place"
 msgid_plural "+%d more places"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-takelc-admin.php:553
+#: includes/class-takelc-admin.php:573
 msgid "%s ago"
 msgstr ""
 
-#: includes/class-takelc-admin.php:561
+#: includes/class-takelc-admin.php:581
 msgid "Recheck"
 msgstr ""
 
-#: includes/class-takelc-admin.php:563
+#: includes/class-takelc-admin.php:583
 msgid "Stop ignoring"
 msgstr ""
 
-#: includes/class-takelc-admin.php:565
+#: includes/class-takelc-admin.php:585
 msgid "Mark as not broken"
 msgstr ""
 
-#: includes/class-takelc-admin.php:567
+#: includes/class-takelc-admin.php:587
 msgid "Unlink"
 msgstr ""
 
-#: includes/class-takelc-admin.php:570
+#: includes/class-takelc-admin.php:590
 msgid "Edit URL"
 msgstr ""
 
-#: includes/class-takelc-admin.php:578
+#: includes/class-takelc-admin.php:598
 msgid "Change everywhere"
 msgstr ""
 
-#: includes/class-takelc-admin.php:612
+#: includes/class-takelc-admin.php:632
 msgid "Content to scan"
 msgstr ""
 
-#: includes/class-takelc-admin.php:620
+#: includes/class-takelc-admin.php:640
 msgid "Menus (custom links) and text, HTML and block widgets are always scanned."
 msgstr ""
 
-#: includes/class-takelc-admin.php:624
+#: includes/class-takelc-admin.php:644
 msgid "Do not check these addresses"
 msgstr ""
 
-#: includes/class-takelc-admin.php:627
+#: includes/class-takelc-admin.php:647
 msgid "One pattern per line. Use * for \"anything\", for example https://example.com/private/*. A pattern without * matches any address that contains it."
 msgstr ""
 
-#: includes/class-takelc-admin.php:631
+#: includes/class-takelc-admin.php:651
 msgid "Check every (days)"
 msgstr ""
 
-#: includes/class-takelc-admin.php:634
+#: includes/class-takelc-admin.php:654
 msgid "How often a working link is checked again. A failing link is checked again every day until it is confirmed or fixed."
 msgstr ""
 
-#: includes/class-takelc-admin.php:638
+#: includes/class-takelc-admin.php:658
 msgid "Weekly e-mail"
 msgstr ""
 
-#: includes/class-takelc-admin.php:640
+#: includes/class-takelc-admin.php:660
 msgid "E-mail the administrator once a week, only when there are broken links"
 msgstr ""
 

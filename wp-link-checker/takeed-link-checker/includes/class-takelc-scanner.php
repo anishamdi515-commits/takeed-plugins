@@ -81,7 +81,8 @@ final class TAKELC_Scanner {
 			TAKELC_DB::delete_instances( 'post', $post_id );
 			return;
 		}
-		TAKELC_DB::sync_instances( 'post', $post_id, '', TAKELC_Extractor::extract( $post->post_content, home_url() ), TAKELC_Clock::now() );
+		$found = TAKELC_Elementor::is_built( $post_id ) ? TAKELC_Elementor::extract( $post_id, home_url() ) : TAKELC_Extractor::extract( $post->post_content, home_url() );
+		TAKELC_DB::sync_instances( 'post', $post_id, '', $found, TAKELC_Clock::now() );
 	}
 
 	/**

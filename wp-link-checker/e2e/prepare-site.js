@@ -13,6 +13,7 @@ const { freePort } = require('./lib');
     adminPassword: 'prepare-' + Math.random().toString(36).slice(2) + 'Aa1!',
     bridgeFile: path.join(__dirname, 'takelc-e2e-bridge.php'),
     bridgeName: 'takelc-e2e-bridge.php',
+    extraPlugins: ['elementor'], // tests/wp/ElementorTest.php
     log: () => {},
   });
   wp.server.kill();

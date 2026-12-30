@@ -178,7 +178,7 @@ final class TAKELC_Admin {
 					self::back( $tab, 'invalid', 0, $result->get_error_code() );
 					return;
 				}
-				self::back( $tab, 'unlink' === $op ? 'unlinked' : 'edited', $result['done'], (string) $result['failed'] );
+				self::back( $tab, ( 'unlink' === $op ? 'unlinked' : 'edited' ) . ( $result['open'] ? '_open' : '' ), $result['done'], (string) $result['failed'] );
 				return;
 		}
 		self::back( $tab, 'missing' );
@@ -190,7 +190,7 @@ final class TAKELC_Admin {
 	 * @param array  $link Link row.
 	 * @param string $op   edit | unlink.
 	 * @param string $new_value  New address (edit).
-	 * @return array|WP_Error array( done, failed ).
+	 * @return array|WP_Error array( done, failed, open ), open = failed because an Elementor page has unpublished changes.
 	 */
 	public static function change_everywhere( array $link, $op, $new_value ) {
 		$home = home_url();
@@ -208,6 +208,7 @@ final class TAKELC_Admin {
 		}
 		$done   = 0;
 		$failed = 0;
+		$open   = 0;
 		$seen   = array();
 		foreach ( TAKELC_DB::instances_of( $link['id'], 500 ) as $inst ) {
 			$key = $inst['source_type'] . ':' . $inst['source_id'] . ':' . $inst['source_ref'];
@@ -218,8 +219,9 @@ final class TAKELC_Admin {
 			$ok           = self::change_instance( $inst, $op, $old, $to, $home );
 			if ( true === $ok ) {
 				++$done;
-			} elseif ( false === $ok ) {
+			} elseif ( null !== $ok ) {
 				++$failed;
+				$open += 'open' === $ok ? 1 : 0;
 			}
 		}
 		// The old address is no longer used where it was changed.
@@ -227,6 +229,7 @@ final class TAKELC_Admin {
 		return array(
 			'done'   => $done,
 			'failed' => $failed,
+			'open'   => $open,
 		);
 	}
 
@@ -238,7 +241,7 @@ final class TAKELC_Admin {
 	 * @param string $old  Old address.
 	 * @param string $to   New address.
 	 * @param string $home Site URL.
-	 * @return bool|null True changed, false failed or not allowed, null nothing to do.
+	 * @return bool|string|null True changed, false failed or not allowed, 'open' refused because of unpublished changes, null nothing to do.
 	 */
 	private static function change_instance( array $inst, $op, $old, $to, $home ) {
 		$apply = static function ( $content ) use ( $op, $old, $to, $home ) {
@@ -248,6 +251,17 @@ final class TAKELC_Admin {
 			$post = get_post( (int) $inst['source_id'] );
 			if ( ! $post || ! current_user_can( 'edit_post', $post->ID ) ) {
 				return false;
+			}
+			if ( TAKELC_Elementor::is_built( $post->ID ) ) {
+				$r = TAKELC_Elementor::change( $post->ID, $op, $old, $to, $home );
+				if ( is_wp_error( $r ) ) {
+					return 'takelc_draft' === $r->get_error_code() ? 'open' : false;
+				}
+				if ( 0 === $r ) {
+					TAKELC_Scanner::index_post( $post->ID ); // The visible page does not use it (any more).
+					return null;
+				}
+				return true;
 			}
 			$r = $apply( $post->post_content );
 			if ( is_wp_error( $r ) ) {
@@ -317,8 +331,13 @@ final class TAKELC_Admin {
 				return array( 'success', __( 'The link will be checked again.', 'takeed-link-checker' ) );
 			case 'edited':
 			case 'unlinked':
+			case 'edited_open':
+			case 'unlinked_open':
 				/* translators: 1: number of places changed, 2: number of places that could not be changed. */
 				$text = sprintf( _n( 'Changed in %1$d place. %2$d could not be changed.', 'Changed in %1$d places. %2$d could not be changed.', $num, 'takeed-link-checker' ), $num, (int) $err );
+				if ( '_open' === substr( $key, -5 ) ) {
+					$text .= ' ' . __( 'An Elementor page has unpublished changes or is open in another editor. Publish or discard those changes, then try again.', 'takeed-link-checker' );
+				}
 				return array( (int) $err > 0 ? 'warning' : 'success', $text );
 			case 'invalid':
 				return array( 'error', __( 'Enter a valid address that starts with http://, https:// or /.', 'takeed-link-checker' ) );
@@ -362,7 +381,8 @@ final class TAKELC_Admin {
 	private static function source_html( array $inst ) {
 		$label = esc_html( TAKELC_Mailer::source_label( $inst ) );
 		if ( 'post' === $inst['source_type'] && current_user_can( 'edit_post', (int) $inst['source_id'] ) ) {
-			return '<a href="' . esc_url( (string) get_edit_post_link( (int) $inst['source_id'] ) ) . '">' . $label . '</a>';
+			$edit = TAKELC_Elementor::is_built( (int) $inst['source_id'] ) ? admin_url( 'post.php?post=' . (int) $inst['source_id'] . '&action=elementor' ) : (string) get_edit_post_link( (int) $inst['source_id'] );
+			return '<a href="' . esc_url( $edit ) . '">' . $label . '</a>';
 		}
 		if ( 'menu' === $inst['source_type'] ) {
 			return '<a href="' . esc_url( admin_url( 'nav-menus.php' ) ) . '">' . $label . '</a>';

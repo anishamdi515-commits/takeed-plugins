@@ -30,6 +30,7 @@ require_once TAKELC_DIR . 'includes/class-takelc-settings.php';
 require_once TAKELC_DIR . 'includes/class-takelc-db.php';
 require_once TAKELC_DIR . 'includes/class-takelc-extractor.php';
 require_once TAKELC_DIR . 'includes/class-takelc-editor.php';
+require_once TAKELC_DIR . 'includes/class-takelc-elementor.php';
 require_once TAKELC_DIR . 'includes/class-takelc-checker.php';
 require_once TAKELC_DIR . 'includes/class-takelc-scanner.php';
 require_once TAKELC_DIR . 'includes/class-takelc-runner.php';
